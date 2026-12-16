@@ -1,9 +1,11 @@
 import type { DefaultTheme } from 'vitepress'
 import type { PenxFriendLink } from '../friends/types'
 import type { PenxFooterOptions } from '../footer/types'
+import type { PenxPrivateOptions } from '../private/types'
 
 export type { PenxFooterOptions, PenxFooterBadge, PenxFooterLink } from '../footer/types'
 export type { PenxFriendLink } from '../friends/types'
+export type { PenxPrivateOptions, PenxLoginInfo } from '../private/types'
 
 /** Penx 面包屑配置 */
 export interface PenxBreadcrumbOptions {
@@ -56,6 +58,8 @@ export type PenxThemeConfig = DefaultTheme.Config & {
   penxFooter?: PenxFooterOptions | false
   /** 友情链接列表（友链页 PenxFriends 读取） */
   penxFriends?: PenxFriendLink[]
+  /** 私密文章（登录门禁；静态站仅防君子） */
+  penxPrivate?: PenxPrivateOptions | false
 }
 
 export const defaultBreadcrumbOptions: Required<PenxBreadcrumbOptions> = {

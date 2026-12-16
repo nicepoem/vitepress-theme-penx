@@ -61,6 +61,43 @@ export default definePenxConfig({
 
 单页不参与索引：frontmatter 加 `search: false`。
 
+### 私密文章 / 登录页
+
+参考 Teek：静态站前端门禁（**防君子不防小人**）。开启后，`private: true` 的文章在未登录时显示登录页并隐藏正文。
+
+```ts
+export default definePenxConfig({
+  themeConfig: {
+    penxPrivate: {
+      enabled: true,
+      expire: '1d',
+      pages: [{ username: 'penx', password: 'penx' }],
+      realm: {
+        guide: [{ username: 'guide', password: 'guide' }],
+      },
+    },
+  },
+})
+```
+
+文章 frontmatter：
+
+```md
+---
+private: true
+username: penx
+password: penx
+# 或 realm: guide
+# 或 loginInfo: [{ username: 'a', password: 'b' }]
+---
+```
+
+独立登录页预览可挂载全局组件：
+
+```md
+<PenxLoginPage />
+```
+
 ### 面包屑与文章信息
 
 文章页 `doc-before` 顶栏：左侧面包屑（按目录层级，去掉 `01.` / `60.` 序号前缀），右侧作者 / 日期 / 字数 / 阅读时长等。
