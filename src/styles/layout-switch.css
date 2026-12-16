@@ -65,11 +65,14 @@ html[layout-mode='bothWidthAdjustable'] {
   html[layout-mode='fullWidth'] .VPNavBar > .wrapper > .container {
     max-width: var(--vp-penx-full-width-max-width);
   }
+}
 
-  html[layout-mode='fullWidth'] .VPNavBar.has-sidebar > .divider {
-    padding-left: calc(
+/* VP2：底部分割线 / 顶栏背景靠 --vp-nav-col-offset，勿再改 padding-left */
+@media (min-width: 1280px) {
+  html[layout-mode='fullWidth'] .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: calc(
       (100vw - var(--vp-penx-full-width-max-width)) / 2 + var(--vp-sidebar-width)
-    ) !important;
+    );
   }
 }
 
@@ -105,16 +108,18 @@ html[layout-mode='bothWidthAdjustable'] {
   }
 }
 
+@media (min-width: 1280px) {
+  html[layout-mode='sidebarWidthAdjustableOnly'] .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: calc(
+      (100vw - var(--vp-penx-page-max-width)) / 2 + var(--vp-sidebar-width)
+    );
+  }
+}
+
 @media (min-width: 1440px) {
   html[layout-mode='sidebarWidthAdjustableOnly'] .VPNavBar.has-sidebar > .wrapper > .container,
   html[layout-mode='sidebarWidthAdjustableOnly'] .VPNavBar > .wrapper > .container {
     max-width: var(--vp-penx-page-max-width) !important;
-  }
-
-  html[layout-mode='sidebarWidthAdjustableOnly'] .VPNavBar.has-sidebar > .divider {
-    padding-left: calc(
-      (100vw - var(--vp-penx-page-max-width)) / 2 + var(--vp-sidebar-width)
-    ) !important;
   }
 
   html[layout-mode='sidebarWidthAdjustableOnly'] .VPContent.has-sidebar {
@@ -156,16 +161,18 @@ html[layout-mode='bothWidthAdjustable'] {
   }
 }
 
+@media (min-width: 1280px) {
+  html[layout-mode='bothWidthAdjustable'] .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: calc(
+      (100vw - var(--vp-penx-page-max-width)) / 2 + var(--vp-sidebar-width)
+    );
+  }
+}
+
 @media (min-width: 1440px) {
   html[layout-mode='bothWidthAdjustable'] .VPNavBar.has-sidebar > .wrapper > .container,
   html[layout-mode='bothWidthAdjustable'] .VPNavBar > .wrapper > .container {
     max-width: var(--vp-penx-page-max-width) !important;
-  }
-
-  html[layout-mode='bothWidthAdjustable'] .VPNavBar.has-sidebar > .divider {
-    padding-left: calc(
-      (100vw - var(--vp-penx-page-max-width)) / 2 + var(--vp-sidebar-width)
-    ) !important;
   }
 
   html[layout-mode='bothWidthAdjustable'] .VPContent.has-sidebar {
@@ -215,9 +222,16 @@ html[layout-mode-animated='true'] .VPNavBar > .wrapper > .container > .content {
     padding-left var(--vp-penx-transition);
 }
 
-html[layout-mode-animated='true'] .VPNavBar.has-sidebar > .divider {
+html[layout-mode-animated='true'] .VPNavBar.has-sidebar {
+  transition: --vp-nav-col-offset var(--vp-penx-transition);
+}
+
+html[layout-mode-animated='true'] .VPNavBar.has-sidebar > .divider,
+html[layout-mode-animated='true'] .VPNavBar.has-sidebar > .divider .divider-line,
+html[layout-mode-animated='true'] .VPNavBar.has-sidebar > .divider::before {
   transition:
-    padding-left var(--vp-penx-transition),
+    padding-inline-start var(--vp-penx-transition),
+    inset-inline-start var(--vp-penx-transition),
     width var(--vp-penx-transition);
 }
 
@@ -255,8 +269,8 @@ html[layout-mode-animated='true'] .VPDoc:not(.has-sidebar) .container > .content
     padding-left: 48px !important;
   }
 
-  html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar > .divider {
-    padding-left: 0 !important;
+  html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: 0px;
   }
 
   html.vp-sidebar-collapsed[layout-mode] .VPDoc .container {
