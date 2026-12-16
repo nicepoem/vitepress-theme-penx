@@ -1,6 +1,6 @@
 # vitepress-theme-penx
 
-Penx — VitePress 默认主题扩展：布局模式、侧栏折叠、主题色、Mermaid、Infographic、自动侧栏等。
+Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏折叠、主题色、Mermaid、Infographic、自动侧栏等。
 
 仓库：[github.com/nicepoem/vitepress-theme-penx](https://github.com/nicepoem/vitepress-theme-penx)
 
@@ -9,11 +9,11 @@ Penx — VitePress 默认主题扩展：布局模式、侧栏折叠、主题色�
 ## 安装
 
 ```bash
-pnpm add -D vitepress
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.1.0
+pnpm add -D vitepress@2.0.0-alpha.21
+pnpm add -D github:nicepoem/vitepress-theme-penx#main
 ```
 
-钉具体 tag（如 `v0.1.0`），避免跟随默认分支漂移。
+Penx 面向 **VitePress `2.0.0-alpha.21`**。生产可用时可钉具体 commit / tag，避免跟随默认分支漂移。
 
 ## 使用
 

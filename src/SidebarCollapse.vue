@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import { useSidebar } from 'vitepress/theme'
+import { useLayout } from 'vitepress/theme'
 
 const STORAGE_KEY = 'vp-sidebar-collapsed'
 const OFFSET = 10
-/** 与 VitePress 默认主题侧栏断点对齐；升级时对照官方 CSS（当前为 960px） */
-const VP_SIDEBAR_SCREEN = 960
-const { hasSidebar } = useSidebar()
+/** 与 VitePress 2 默认主题侧栏断点对齐（layout.js: min-width 60rem） */
+const VP_SIDEBAR_MQ = '(min-width: 60rem)'
+const { hasSidebar } = useLayout()
 const route = useRoute()
 
 const collapsed = ref(false)
@@ -86,7 +86,7 @@ onMounted(() => {
     collapsed.value = false
   }
 
-  media = window.matchMedia(`(min-width: ${VP_SIDEBAR_SCREEN}px)`)
+  media = window.matchMedia(VP_SIDEBAR_MQ)
   isDesktop.value = media.matches
   media.addEventListener('change', onMediaChange)
   syncDom()
