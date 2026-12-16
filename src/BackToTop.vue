@@ -89,7 +89,6 @@ watch(
       <button
         type="button"
         class="penx-back-top__btn"
-        title="返回顶部"
         aria-label="返回顶部"
         @click="scrollToTop"
       >

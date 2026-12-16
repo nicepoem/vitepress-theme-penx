@@ -13,8 +13,8 @@
 @media (min-width: 960px) {
   .vp-sidebar-collapse {
     position: fixed;
-    top: auto;
-    bottom: 40px;
+    top: calc(var(--vp-nav-height, 64px) + 12px);
+    bottom: auto;
     /* left 由脚本按 .VPSidebar 实际右边缘同步，避免布局切换错位 */
     left: calc(var(--vp-sidebar-width) + var(--vp-sidebar-trigger-offset));
     z-index: calc(var(--vp-z-index-sidebar) + 1);

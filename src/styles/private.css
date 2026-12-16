@@ -1,5 +1,10 @@
 /* 私密文章登录 */
 
+.Layout.penx-login-demo-page .vp-doc > h1,
+.Layout.penx-login-demo-page .vp-doc > p {
+  display: none;
+}
+
 .penx-login-page {
   display: flex;
   align-items: center;
@@ -142,7 +147,9 @@
 html.penx-private-locked .VPContent .vp-doc,
 html.penx-private-locked .VPDoc .content-container,
 html.penx-private-locked .VPDocAside,
-html.penx-private-locked .penx-doc-top {
+html.penx-private-locked .penx-doc-top,
+html.penx-private-locked .VPDocFooter,
+html.penx-private-locked .VPLocalNav {
   visibility: hidden !important;
   pointer-events: none !important;
   user-select: none !important;
@@ -150,4 +157,39 @@ html.penx-private-locked .penx-doc-top {
 
 html.penx-private-locked {
   overflow: hidden;
+}
+
+/* 登录成功后：退出当前私密作用域 */
+.penx-private-logout {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 65;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--vp-c-black) 10%, transparent);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.penx-private-logout:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg);
+}
+
+@media (max-width: 768px) {
+  .penx-private-logout {
+    right: 16px;
+    bottom: 88px;
+  }
 }

@@ -1,6 +1,6 @@
 # vitepress-theme-penx
 
-Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏折叠、主题色、Mermaid、Infographic、自动侧栏等。
+Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏折叠、主题色、Infographic、自动侧栏等。
 
 仓库：[github.com/nicepoem/vitepress-theme-penx](https://github.com/nicepoem/vitepress-theme-penx)
 
@@ -8,12 +8,20 @@ Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏
 
 ## 安装
 
+请钉 **GitHub tag**（不要用相对路径 `link:` / `file:`，也不要长期跟 `main`）：
+
 ```bash
-pnpm add -D vitepress@2.0.0-alpha.21
-pnpm add -D github:nicepoem/vitepress-theme-penx#main
+pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.1
 ```
 
-Penx 面向 **VitePress `2.0.0-alpha.21`**。生产可用时可钉具体 commit / tag，避免跟随默认分支漂移。
+升级时只改 tag，例如 `#v0.2.2`。
+
+Penx 面向 **VitePress `2.0.0-alpha.21`**（与 `peerDependencies` 对齐）。升级 VitePress 后请本地验证侧栏折叠、主题色与首页。
+
+`vitepress-theme-penx/config` 发布为 **JS**（`dist/config`），避免 Node 在 `node_modules` 内剥 TypeScript 类型失败。主题客户端仍由 Vite 加载 `src`。
+
+公式（`math: true`）依赖 VitePress 对 `markdown-it-mathjax3` 的解析；本包已将其列入依赖，一般无需再装。
 
 ## 使用
 
@@ -71,6 +79,9 @@ export default definePenxConfig({
     penxPrivate: {
       enabled: true,
       expire: '1d',
+      autoExcludeSearch: true,
+      showLogout: true,
+      noscriptRedirect: 'https://example.com/',
       pages: [{ username: 'penx', password: 'penx' }],
       realm: {
         guide: [{ username: 'guide', password: 'guide' }],
@@ -80,6 +91,8 @@ export default definePenxConfig({
 })
 ```
 
+`definePenxConfig` 会为私密页自动处理：`search: false`（可 frontmatter 覆盖）以及 `noscriptRedirect` 注入。
+
 文章 frontmatter：
 
 ```md
@@ -87,7 +100,7 @@ export default definePenxConfig({
 private: true
 username: penx
 password: penx
-# 或 realm: guide
+# 或 realm: guide / privateRealm: guide
 # 或 loginInfo: [{ username: 'a', password: 'b' }]
 ---
 ```
@@ -175,14 +188,22 @@ export default definePenxConfig({
 
 ## 本仓库开发（monorepo）
 
-主题在 VitPress 单仓的 `packages/vitepress-theme-penx`，根 `package.json` 通过 `workspace:*` 引用；内容在 `docs/`（`srcDir`）：
+主题在 `packages/vitepress-theme-penx`，根 `package.json` 通过 `workspace:*` 引用；内容在 `docs/`（`srcDir`）：
 
 ```bash
 pnpm install
+pnpm --filter vitepress-theme-penx build   # 生成 dist/config
 pnpm docs:dev
 ```
 
-发版：将本包目录同步到本 GitHub 仓根目录并打 tag。
+本地临时联调可用 `pnpm link`，不要写进消费项目的长期 `package.json`。
+
+## 发版
+
+1. 在 `packages/vitepress-theme-penx` 改版本号，执行 `pnpm build`
+2. 将本包目录（含 `dist/`）同步到 GitHub 主题仓根目录
+3. 提交并打 tag：`vX.Y.Z`，推送 tag
+4. 消费方：`pnpm add -D github:nicepoem/vitepress-theme-penx#vX.Y.Z`
 
 ## License
 

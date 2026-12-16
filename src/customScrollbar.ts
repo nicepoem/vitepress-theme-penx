@@ -239,7 +239,7 @@ export function setupGlobalScrollbar() {
     return
 
   const root = document.documentElement
-  // 状态 class 挂在 body，避免改动 html class 触发 Mermaid MutationObserver 重绘闪烁
+  // 状态 class 挂在 body，避免频繁改动 html class
   const dispose = mountScrollbar({
     container: document.body,
     mountTarget: document.body,

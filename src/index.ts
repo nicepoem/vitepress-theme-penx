@@ -6,6 +6,22 @@ import { setupMediumZoom } from './mediumZoom'
 import 'vitepress-infographic-preview/dist/index.css'
 import 'virtual:group-icons.css'
 
+export type {
+  PenxPrivateOptions,
+  PenxLoginInfo,
+  PenxAuthScope,
+  PenxAuthTarget,
+  PenxAuthRecord,
+} from './private/types'
+export {
+  tryLogin,
+  isAuthenticated,
+  resolveAuthTargets,
+  clearAuth,
+  clearAuthTargets,
+  parseExpireMs,
+} from './private/auth'
+
 export default {
   extends: DefaultTheme,
   Layout,

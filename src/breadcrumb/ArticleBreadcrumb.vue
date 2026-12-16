@@ -22,7 +22,6 @@ const homeHref = computed(() => withBase('/'))
         <a
           class="penx-breadcrumb__link penx-breadcrumb__home"
           :href="homeHref"
-          :title="options.homeLabel"
           :aria-label="options.homeLabel"
         >
           <PenxIcon

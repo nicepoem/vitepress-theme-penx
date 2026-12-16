@@ -23,9 +23,28 @@ export interface PenxPrivateOptions {
    */
   pages?: PenxLoginInfo[]
   /**
-   * 领域级凭证：frontmatter.realm 对应 key
+   * 领域级凭证：frontmatter.realm / privateRealm 对应 key
    */
   realm?: Record<string, PenxLoginInfo[]>
+  /** 门禁标题 @default '私密文章' */
+  loginTitle?: string
+  /** 门禁副标题（默认空） */
+  loginSubtitle?: string
+  /**
+   * 私密页未显式写 `search` 时自动设为 `false`
+   * @default true
+   */
+  autoExcludeSearch?: boolean
+  /**
+   * 禁用 JS 时跳转的站外 URL。
+   * 由 `definePenxConfig` 注入 noscript；请用站外地址，避免循环跳转。
+   */
+  noscriptRedirect?: string
+  /**
+   * 登录成功后是否显示「退出登录」
+   * @default true
+   */
+  showLogout?: boolean
 }
 
 export type PenxAuthScope =
@@ -38,4 +57,9 @@ export interface PenxAuthRecord {
   expireAt: number
   scope: PenxAuthScope['type']
   key: string
+}
+
+export interface PenxAuthTarget {
+  scope: PenxAuthScope
+  credentials: PenxLoginInfo[]
 }

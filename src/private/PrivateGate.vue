@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import LoginPage from './LoginPage.vue'
 import type { PenxThemeConfig } from '../breadcrumb/types'
-import { isAuthenticated, resolveAuthTargets } from './auth'
+import { clearAuthTargets, isAuthenticated, resolveAuthTargets } from './auth'
 
 const { theme, frontmatter, page } = useData<PenxThemeConfig>()
 const route = useRoute()
@@ -42,6 +42,26 @@ const locked = computed(() => {
   return !isAuthenticated(targets.value)
 })
 
+const showLogout = computed(() => {
+  if (!isPrivatePage.value || locked.value)
+    return false
+  if (privateOpts.value.enabled === false)
+    return false
+  return privateOpts.value.showLogout !== false
+})
+
+const loginTitle = computed(() => {
+  if (!privateOpts.value.enabled)
+    return '私密文章'
+  return privateOpts.value.loginTitle || '私密文章'
+})
+
+const loginSubtitle = computed(() => {
+  if (!privateOpts.value.enabled)
+    return ''
+  return privateOpts.value.loginSubtitle || ''
+})
+
 function syncDom(lockedNow: boolean) {
   if (typeof document === 'undefined')
     return
@@ -59,9 +79,17 @@ watch(
 
 watch(locked, (v) => syncDom(v), { immediate: true })
 
+onUnmounted(() => syncDom(false))
+
 function onSuccess() {
   unlocked.value = true
   syncDom(false)
+}
+
+function onLogout() {
+  clearAuthTargets(targets.value)
+  unlocked.value = false
+  syncDom(true)
 }
 </script>
 
@@ -76,10 +104,20 @@ function onSuccess() {
     >
       <LoginPage
         mode="gate"
-        title="私密文章"
-        subtitle="本文已加密，请登录后阅读"
+        :title="loginTitle"
+        :subtitle="loginSubtitle"
         @success="onSuccess"
       />
     </div>
+
+    <button
+      v-if="showLogout"
+      type="button"
+      class="penx-private-logout"
+      aria-label="退出登录"
+      @click="onLogout"
+    >
+      退出登录
+    </button>
   </Teleport>
 </template>

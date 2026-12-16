@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 
 const props = withDefaults(defineProps<{
   title?: string
@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{
   loading?: boolean
 }>(), {
   title: '私密内容',
-  subtitle: '请输入用户名和密码后继续访问',
+  subtitle: '',
   loading: false,
 })
 
@@ -19,6 +19,11 @@ const emit = defineEmits<{
 const username = ref('')
 const password = ref('')
 const error = ref('')
+const usernameInput = ref<HTMLInputElement | null>(null)
+
+onMounted(() => {
+  nextTick(() => usernameInput.value?.focus())
+})
 
 function onSubmit() {
   error.value = ''
@@ -37,6 +42,7 @@ function onReset() {
   password.value = ''
   error.value = ''
   emit('reset')
+  nextTick(() => usernameInput.value?.focus())
 }
 
 function setError(message: string) {
@@ -54,6 +60,7 @@ defineExpose({ setError, onReset })
     <label class="penx-login-form__field">
       <span class="penx-login-form__label">用户名</span>
       <input
+        ref="usernameInput"
         v-model="username"
         class="penx-login-form__input"
         type="text"

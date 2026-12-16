@@ -2,7 +2,7 @@
  * Global custom scrollbar (vuepress-theme-plume style)
  * -------------------------------------------------------------------------- */
 
-/* 状态 class 在 body，避免改 html class 触发 Mermaid 重绘 */
+/* 状态 class 在 body，避免频繁改动 html class */
 html:has(body.has-custom-scrollbar) {
   scrollbar-width: none;
   -ms-overflow-style: none;

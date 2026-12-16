@@ -1,7 +1,7 @@
 {
   "name": "vitepress-theme-penx",
-  "version": "0.2.0",
-  "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, Mermaid, and more",
+  "version": "0.2.1",
+  "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, Infographic, and more",
   "type": "module",
   "license": "MIT",
   "author": "nicepoem",
@@ -22,13 +22,22 @@
   "files": [
     "src",
     "config",
+    "dist",
     "README.md"
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./config": "./config/index.ts",
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js",
+      "default": "./dist/config/index.js"
+    },
     "./style.css": "./src/styles/index.css",
     "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "vitepress": "2.0.0-alpha.21",
@@ -44,13 +53,13 @@
     "markdown-it-sup": "^2.0.0",
     "markdown-it-task-checkbox": "^1.0.6",
     "medium-zoom": "^1.1.2",
-    "mermaid": "11.17.2",
     "vitepress-infographic-preview": "1.1.1",
     "vitepress-plugin-group-icons": "1.8.2",
-    "vitepress-plugin-mermaid": "2.0.17",
     "vitepress-plugin-sidebar-resolve": "1.2.3"
   },
   "devDependencies": {
-    "@types/markdown-it-container": "^4.0.1"
+    "@types/markdown-it-container": "^4.0.1",
+    "tsup": "^9.0.0",
+    "typescript": "5.9.3"
   }
 }

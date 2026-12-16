@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   mode: 'preview',
   title: '登录',
-  subtitle: 'Penx 私密文章登录页预览（静态站点仅防君子）',
+  subtitle: '',
 })
 
 const emit = defineEmits<{
@@ -23,6 +23,8 @@ const emit = defineEmits<{
 const { theme, frontmatter, page } = useData<PenxThemeConfig>()
 const formRef = ref<InstanceType<typeof LoginForm> | null>(null)
 const loading = ref(false)
+const failCount = ref(0)
+const lockUntil = ref(0)
 
 const privateOpts = computed(() => {
   const raw = theme.value.penxPrivate
@@ -34,6 +36,13 @@ const privateOpts = computed(() => {
 function onSubmit(payload: { username: string, password: string }) {
   if (props.mode === 'preview') {
     formRef.value?.setError('演示页：请到「私密文章示例」页验证真实登录')
+    return
+  }
+
+  const now = Date.now()
+  if (now < lockUntil.value) {
+    const sec = Math.ceil((lockUntil.value - now) / 1000)
+    formRef.value?.setError(`尝试过多，请 ${sec} 秒后再试`)
     return
   }
 
@@ -60,9 +69,20 @@ function onSubmit(payload: { username: string, password: string }) {
       session: opts.session,
     })
     if (!ok) {
-      formRef.value?.setError('用户名或密码错误')
+      failCount.value += 1
+      if (failCount.value >= 3) {
+        const wait = 2000 * Math.min(failCount.value - 2, 5)
+        lockUntil.value = Date.now() + wait
+        formRef.value?.setError(`用户名或密码错误，请 ${Math.ceil(wait / 1000)} 秒后再试`)
+      }
+      else {
+        formRef.value?.setError('用户名或密码错误')
+      }
       return
     }
+
+    failCount.value = 0
+    lockUntil.value = 0
     emit('success')
   }
   finally {

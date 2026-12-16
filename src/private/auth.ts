@@ -1,4 +1,10 @@
-import type { PenxAuthRecord, PenxAuthScope, PenxLoginInfo, PenxPrivateOptions } from './types'
+import type {
+  PenxAuthRecord,
+  PenxAuthScope,
+  PenxAuthTarget,
+  PenxLoginInfo,
+  PenxPrivateOptions,
+} from './types'
 
 const STORAGE_PREFIX = 'penx-private-auth:'
 
@@ -104,6 +110,12 @@ export function clearAuth(scope: PenxAuthScope): void {
   }
 }
 
+/** 清除一组作用域的登录态 */
+export function clearAuthTargets(targets: PenxAuthTarget[]): void {
+  for (const t of targets)
+    clearAuth(t.scope)
+}
+
 export function matchCredential(
   username: string,
   password: string,
@@ -118,13 +130,18 @@ export function matchCredential(
   return null
 }
 
+function resolveRealmId(frontmatter: Record<string, unknown>): string {
+  // Teek 用 privateRealm；Penx 同时认 realm
+  return toStr(frontmatter.realm ?? frontmatter.privateRealm).trim()
+}
+
 /** 从 frontmatter + 全局配置收集可用凭证与作用域 */
 export function resolveAuthTargets(
   frontmatter: Record<string, unknown>,
   path: string,
   options: PenxPrivateOptions,
-): { scope: PenxAuthScope, credentials: PenxLoginInfo[] }[] {
-  const targets: { scope: PenxAuthScope, credentials: PenxLoginInfo[] }[] = []
+): PenxAuthTarget[] {
+  const targets: PenxAuthTarget[] = []
 
   const pageCreds: PenxLoginInfo[] = []
   if (frontmatter.username != null && frontmatter.password != null) {
@@ -158,7 +175,7 @@ export function resolveAuthTargets(
     })
   }
 
-  const realmId = toStr(frontmatter.realm).trim()
+  const realmId = resolveRealmId(frontmatter)
   if (realmId && options.realm?.[realmId]?.length) {
     targets.push({
       scope: { type: 'realm', key: realmId },
@@ -177,16 +194,17 @@ export function resolveAuthTargets(
   return targets
 }
 
-export function isAuthenticated(
-  targets: { scope: PenxAuthScope, credentials: PenxLoginInfo[] }[],
-): boolean {
+export function isAuthenticated(targets: PenxAuthTarget[]): boolean {
   for (const t of targets) {
     const record = readAuth(t.scope)
     if (!record)
       continue
-    // strategy: always → 每次都要重新登录（有记录也视为未登录）
+    // 凭证已从配置移除时，旧登录态失效
     const matched = t.credentials.find(c => toStr(c.username).trim() === record.username)
-    if (matched?.strategy === 'always')
+    if (!matched)
+      continue
+    // strategy: always → 每次都要重新登录（有记录也视为未登录）
+    if (matched.strategy === 'always')
       continue
     return true
   }
@@ -196,13 +214,15 @@ export function isAuthenticated(
 export function tryLogin(
   username: string,
   password: string,
-  targets: { scope: PenxAuthScope, credentials: PenxLoginInfo[] }[],
+  targets: PenxAuthTarget[],
   defaults: Pick<PenxPrivateOptions, 'expire' | 'session'>,
 ): boolean {
   for (const t of targets) {
     const hit = matchCredential(username, password, t.credentials)
     if (hit) {
-      writeAuth(t.scope, toStr(username).trim(), hit, defaults)
+      // always 策略不落盘，避免无效存储
+      if (hit.strategy !== 'always')
+        writeAuth(t.scope, toStr(username).trim(), hit, defaults)
       return true
     }
   }
