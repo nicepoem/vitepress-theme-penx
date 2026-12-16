@@ -46,6 +46,21 @@ export default definePenxConfig({
 
 可用 `penxSidebar` 覆盖自动侧栏策略（见 `vitepress-plugin-sidebar-resolve`）。
 
+### 本地搜索
+
+`definePenxConfig` 默认启用 VitePress 内置本地搜索（minisearch），并带中文按钮/弹层文案。无需额外 npm 包。
+
+```ts
+export default definePenxConfig({
+  themeConfig: {
+    // 覆盖默认；改用 Algolia 时：
+    // search: { provider: 'algolia', options: { /* DocSearch */ } },
+  },
+})
+```
+
+单页不参与索引：frontmatter 加 `search: false`。
+
 ### 面包屑与文章信息
 
 文章页 `doc-before` 顶栏：左侧面包屑（按目录层级，去掉 `01.` / `60.` 序号前缀），右侧作者 / 日期 / 字数 / 阅读时长等。
