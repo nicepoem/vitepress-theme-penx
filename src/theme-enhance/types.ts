@@ -20,10 +20,11 @@ export interface ThemeEnhanceState {
   themeSpread: boolean
 }
 
-export const STORAGE_KEY = 'vp-theme-enhance'
+/** 变更默认布局时升版本，避免旧 localStorage 锁死窄版 */
+export const STORAGE_KEY = 'vp-theme-enhance-v2'
 
 export const DEFAULT_STATE: ThemeEnhanceState = {
-  layoutMode: 'original',
+  layoutMode: 'bothWidthAdjustable',
   themeColor: 'vp-default',
   themeSpread: false,
 }
@@ -41,12 +42,12 @@ export const LAYOUT_MODES: {
   {
     id: 'sidebarWidthAdjustableOnly',
     title: '页面加宽',
-    tip: '页面最大宽度 95%，内容区保持相对克制',
+    tip: '页面最大宽度 98%，内容区保持相对克制',
   },
   {
     id: 'bothWidthAdjustable',
     title: '双侧加宽',
-    tip: '页面 95%、内容 90%，两侧同步略加宽',
+    tip: '页面 98%、内容 92%，两侧同步加宽',
   },
   {
     id: 'original',

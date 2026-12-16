@@ -46,9 +46,84 @@ export default definePenxConfig({
 
 可用 `penxSidebar` 覆盖自动侧栏策略（见 `vitepress-plugin-sidebar-resolve`）。
 
+### 面包屑与文章信息
+
+文章页 `doc-before` 顶栏：左侧面包屑（按目录层级，去掉 `01.` / `60.` 序号前缀），右侧作者 / 日期 / 字数 / 阅读时长等。
+
+```ts
+export default definePenxConfig({
+  lastUpdated: true, // 启用后可显示更新日期
+  themeConfig: {
+    author: { name: 'nicepoem', link: 'https://github.com/nicepoem' },
+    breadcrumb: {
+      enabled: true,
+      showCurrentName: false,
+      separator: '/',
+      homeLabel: '首页',
+    },
+    articleMeta: {
+      showAuthor: true,
+      showCreateDate: true,
+      showUpdateDate: true,
+      showWordCount: true,
+      showReadingTime: true,
+      dateFormat: 'yyyy-MM-dd',
+    },
+  },
+})
+```
+
+页面 frontmatter 示例：
+
+```md
+---
+author: nicepoem
+date: 2026-03-15
+---
+```
+
+单页关闭面包屑：`breadcrumb: false`；关闭整块文章信息：`articleMeta: false` 或 `article: false`。
+
+### 图片预览
+
+正文（`.vp-doc`）内非链接包裹的图片支持点击放大（[medium-zoom](https://github.com/francoischalifour/medium-zoom)），无需额外配置。
+
+### 时间轴
+
+Markdown 语法（主题内置容器 + 样式）：
+
+```md
+::: timeline 2026-03-16
+- 事件说明
+:::
+```
+
+演示页见站点「页面 → 时间轴」。
+
+### 增强页脚
+
+在 `themeConfig.penxFooter` 配置说明、技术徽章、ICP/公安备案与站点运行时长（`startDate`）：
+
+```ts
+export default definePenxConfig({
+  themeConfig: {
+    penxFooter: {
+      message: '基于 VitePress',
+      copyright: 'Copyright © 2026',
+      icp: { text: '京ICP备xxxxxxxx号', link: 'https://beian.miit.gov.cn/' },
+      police: { text: '京公网安备xxxxxxxx号', link: 'https://beian.mps.gov.cn/' },
+      startDate: '2026-03-15',
+      badges: [/* shields.io 徽章 */],
+    },
+  },
+})
+```
+
+单页关闭：`footer: false`。
+
 ## 本仓库开发（monorepo）
 
-主题在 VitPress 单仓的 `packages/vitepress-theme-penx`，演示站 `docs` 通过 `workspace:*` 引用：
+主题在 VitPress 单仓的 `packages/vitepress-theme-penx`，根 `package.json` 通过 `workspace:*` 引用；内容在 `docs/`（`srcDir`）：
 
 ```bash
 pnpm install

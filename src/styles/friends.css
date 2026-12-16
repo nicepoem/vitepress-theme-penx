@@ -1,0 +1,155 @@
+/* 友链：简约无边框卡片网格 */
+.Layout.penx-friends-page {
+  --vp-layout-max-width: 1440px;
+}
+
+.Layout.penx-friends-page .VPPage {
+  width: 100%;
+  max-width: var(--vp-layout-max-width);
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+}
+
+@media (max-width: 768px) {
+  .Layout.penx-friends-page .VPPage {
+    padding: 32px 16px 64px;
+  }
+}
+
+.penx-friends {
+  margin: 0;
+  color: var(--vp-c-text-1);
+}
+
+.penx-friends__hero {
+  margin-bottom: 1.5rem;
+}
+
+.penx-friends__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  border: none;
+  font-size: clamp(1.5rem, 3.5vw, 1.875rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
+}
+
+.penx-friends__total {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.penx-friends__empty {
+  margin: 3rem 0;
+  color: var(--vp-c-text-3);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.penx-friends__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .penx-friends__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .penx-friends__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.penx-friends__card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.95rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  transition: background-color 0.18s ease;
+}
+
+.penx-friends__card:hover {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 6%, var(--vp-c-bg-soft));
+}
+
+.penx-friends__avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--vp-c-brand-1) 12%, var(--vp-c-bg));
+}
+
+.penx-friends__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.penx-friends__avatar-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--vp-c-brand-1);
+}
+
+.penx-friends__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.penx-friends__name {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.penx-friends__card:hover .penx-friends__name {
+  color: var(--vp-c-brand-1);
+}
+
+.penx-friends__desc {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-3);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.dark .penx-friends__card {
+  background: var(--vp-c-bg-alt);
+}
+
+.dark .penx-friends__card:hover {
+  background: var(--vp-c-bg-elv);
+}

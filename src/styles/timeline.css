@@ -1,0 +1,76 @@
+/**
+ * Penx 原生 timeline 容器样式（config/timeline.ts）
+ */
+:root {
+  --timeline-title-text: var(--vp-c-text-1);
+  --penx-timeline-dot: var(--vp-c-brand-1);
+  --penx-timeline-line: var(--vp-c-divider);
+}
+
+.dark {
+  --timeline-title-text: var(--vp-c-text-1);
+  --penx-timeline-line: var(--vp-c-divider);
+}
+
+.vp-doc .timeline-dot {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.5rem 1.75rem;
+  color: var(--vp-c-text-2);
+  box-sizing: border-box;
+}
+
+.vp-doc .timeline-dot:last-child {
+  padding-bottom: 0.25rem;
+}
+
+/* 圆点 */
+.vp-doc .timeline-dot::before {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--penx-timeline-dot);
+  background-color: var(--penx-timeline-dot);
+  box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+  transform: none;
+  z-index: 1;
+}
+
+/* 竖线 */
+.vp-doc .timeline-dot::after {
+  position: absolute;
+  left: 5px;
+  top: 1.1rem;
+  content: '';
+  width: 2px;
+  height: calc(100% - 0.85rem);
+  background-color: var(--penx-timeline-line);
+  z-index: 0;
+}
+
+.vp-doc .timeline-dot:last-child::after {
+  display: none;
+}
+
+.vp-doc .timeline-dot .timeline-dot-title {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: var(--timeline-title-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vp-doc .timeline-dot > ul,
+.vp-doc .timeline-dot > ol,
+.vp-doc .timeline-dot > p {
+  margin: 0.25rem 0 0;
+}
+
+.vp-doc .timeline-dot > ul {
+  padding-left: 1.2em;
+}

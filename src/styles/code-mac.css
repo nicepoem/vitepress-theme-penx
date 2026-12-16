@@ -1,0 +1,108 @@
+/**
+ * macOS 风格代码块：红 / 黄 / 绿窗口按钮
+ * 行号与 pre 使用相同 padding-top，避免错位
+ */
+
+:root {
+  --penx-mac-red: #ff5f56;
+  --penx-mac-yellow: #ffbd2e;
+  --penx-mac-green: #27c93f;
+  /* 默认 pre 为 20px，再为圆点栏多留 20px */
+  --penx-mac-code-pad-top: 40px;
+}
+
+/* —— 普通代码块 —— */
+.vp-doc div[class*='language-'] {
+  position: relative;
+  border-radius: 10px;
+}
+
+.vp-doc div[class*='language-']::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--penx-mac-red);
+  box-shadow:
+    18px 0 0 var(--penx-mac-yellow),
+    36px 0 0 var(--penx-mac-green);
+  pointer-events: none;
+}
+
+.vp-doc div[class*='language-'] > pre {
+  padding-top: var(--penx-mac-code-pad-top);
+}
+
+/* 语言标签避开左侧圆点 */
+.vp-doc div[class*='language-'] > span.lang {
+  top: 10px;
+  right: 48px;
+}
+
+.vp-doc div[class*='language-'] > button.copy {
+  top: 8px;
+}
+
+/* 行号与代码同顶距 */
+.vp-doc div[class*='language-'] .line-numbers-wrapper {
+  padding-top: var(--penx-mac-code-pad-top);
+  border-right: none;
+}
+
+.vp-doc div[class*='language-'] .line-numbers-wrapper::after {
+  content: '';
+  position: absolute;
+  top: var(--penx-mac-code-pad-top);
+  right: 0;
+  height: calc(100% - var(--penx-mac-code-pad-top) - 20px);
+  border-right: 1px solid var(--vp-code-block-divider-color);
+}
+
+/* —— 代码组：圆点挂在 tabs，内部恢复默认顶距 —— */
+.vp-doc .vp-code-group {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vp-doc .vp-code-group .tabs {
+  position: relative;
+  padding-top: 36px;
+  padding-left: 72px;
+}
+
+.vp-doc .vp-code-group .tabs::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--penx-mac-red);
+  box-shadow:
+    18px 0 0 var(--penx-mac-yellow),
+    36px 0 0 var(--penx-mac-green);
+  pointer-events: none;
+}
+
+.vp-doc .vp-code-group div[class*='language-']::before {
+  display: none;
+}
+
+.vp-doc .vp-code-group div[class*='language-'] > pre {
+  padding-top: 20px;
+}
+
+.vp-doc .vp-code-group div[class*='language-'] .line-numbers-wrapper {
+  padding-top: 20px;
+}
+
+.vp-doc .vp-code-group div[class*='language-'] .line-numbers-wrapper::after {
+  top: 20px;
+  height: calc(100% - 40px);
+}

@@ -1,0 +1,69 @@
+/* 隐藏默认 VPFooter（增强页脚存在时；默认仅首页渲染） */
+.Layout:has(.penx-site-footer) .VPFooter {
+  display: none !important;
+}
+
+.penx-site-footer {
+  position: relative;
+  z-index: var(--vp-z-index-footer, 10);
+  border-top: 1px solid var(--vp-c-gutter);
+  padding: 28px 24px 32px;
+  background-color: var(--vp-c-bg);
+}
+
+.penx-site-footer__inner {
+  margin: 0 auto;
+  max-width: var(--vp-layout-max-width);
+  text-align: center;
+}
+
+.penx-site-footer__message,
+.penx-site-footer__copyright,
+.penx-site-footer__beian,
+.penx-site-footer__runtime {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+
+.penx-site-footer__message + .penx-site-footer__badges,
+.penx-site-footer__message + .penx-site-footer__beian,
+.penx-site-footer__badges + .penx-site-footer__beian,
+.penx-site-footer__beian + .penx-site-footer__runtime,
+.penx-site-footer__runtime + .penx-site-footer__copyright,
+.penx-site-footer__beian + .penx-site-footer__copyright,
+.penx-site-footer__message + .penx-site-footer__copyright {
+  margin-top: 8px;
+}
+
+.penx-site-footer__badges {
+  justify-content: center;
+  margin: 10px 0 0;
+}
+
+.penx-site-footer a {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.penx-site-footer a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.penx-site-footer__sep {
+  margin: 0 0.35em;
+  opacity: 0.6;
+}
+
+.penx-site-footer__runtime {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .penx-site-footer {
+    padding: 32px;
+  }
+}

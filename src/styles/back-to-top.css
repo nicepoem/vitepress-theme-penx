@@ -1,0 +1,97 @@
+/* 悬浮「返回顶部」：圆形进度环 + 中心按钮 */
+.penx-back-top {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 70;
+  width: 60px;
+  height: 60px;
+}
+
+.penx-back-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.penx-back-top__ring-bg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--vp-c-brand-1) 15%, transparent);
+  stroke-width: 3;
+}
+
+.penx-back-top__ring-fg {
+  fill: none;
+  stroke: var(--vp-c-brand-1);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+
+.penx-back-top__btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  background-color: var(--vp-c-brand-1);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease, filter 0.2s ease;
+}
+
+.penx-back-top__btn:hover {
+  filter: brightness(1.08);
+}
+
+.penx-back-top__btn:active {
+  filter: brightness(0.96);
+}
+
+.penx-back-top__icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.penx-back-top-enter-active,
+.penx-back-top-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.penx-back-top-enter-from,
+.penx-back-top-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .penx-back-top {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 52px;
+    height: 52px;
+  }
+
+  .penx-back-top__btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .penx-back-top__icon {
+    width: 20px;
+    height: 20px;
+  }
+}

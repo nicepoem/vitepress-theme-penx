@@ -1,0 +1,8 @@
+/* medium-zoom：保证遮罩与放大图压过侧栏 / 顶栏 */
+.medium-zoom-overlay {
+  z-index: 100;
+}
+
+.medium-zoom-image--opened {
+  z-index: 101;
+}

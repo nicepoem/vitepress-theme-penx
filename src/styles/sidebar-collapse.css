@@ -1,4 +1,4 @@
-/* Teek 风格：侧边栏折叠触发器 */
+/* 侧边栏折叠触发器 */
 :root {
   --vp-sidebar-trigger-offset: 10px;
   --vp-sidebar-trigger-duration: 0.35s;

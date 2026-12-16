@@ -12,7 +12,7 @@ export type PenxConfig = UserConfig & {
 }
 
 /**
- * Penx 站点配置封装（对齐 Teek 的 defineTeekConfig）
+ * Penx 站点配置封装
  * - 内置 markdown / mermaid / vite（侧栏、group-icons、Mermaid 别名）
  * - 站点可覆盖任意 UserConfig 字段
  */
@@ -21,7 +21,9 @@ export function definePenxConfig(config: PenxConfig = {}) {
   const sidebarOption = penxSidebar ?? defaultSidebarOption
   const baseVite = createViteConfig(sidebarOption)
 
+  // rest 放前面，避免站点字段覆盖内置 markdown / vite
   return withMermaid({
+    ...rest,
     markdown: markdown ?? defaultMarkdown,
     mermaid: mermaid ?? defaultMermaid,
     vite: {
@@ -48,7 +50,6 @@ export function definePenxConfig(config: PenxConfig = {}) {
         ...(vite?.plugins ?? []),
       ],
     },
-    ...rest,
   })
 }
 

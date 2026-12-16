@@ -1,0 +1,20 @@
+/* shields.io 技术栈徽章：首页 / 正文展示 */
+.penx-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  align-items: center;
+  margin: 0.75rem 0 1.5rem;
+  line-height: 1;
+}
+
+.penx-badges a {
+  display: inline-flex;
+  text-decoration: none !important;
+}
+
+.penx-badges img {
+  display: block;
+  height: 20px;
+  border-radius: 3px;
+}

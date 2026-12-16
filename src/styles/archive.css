@@ -1,0 +1,244 @@
+/* 归档 / 标签 / 分类：参考笔记卡片 —— 日期角标、标题、摘要、标签 */
+.Layout.penx-archive-page {
+  --vp-layout-max-width: 1440px;
+  --penx-archive-page-bg: var(--vp-c-bg-soft);
+  --penx-archive-card-bg: var(--vp-c-bg);
+  background: var(--penx-archive-page-bg);
+}
+
+.Layout.penx-archive-page .VPContent,
+.Layout.penx-archive-page .VPPage {
+  background: var(--penx-archive-page-bg);
+}
+
+.Layout.penx-archive-page .VPPage {
+  width: 100%;
+  max-width: var(--vp-layout-max-width);
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+}
+
+@media (max-width: 768px) {
+  .Layout.penx-archive-page .VPPage {
+    padding: 32px 16px 64px;
+  }
+}
+
+.penx-archive {
+  margin: 0;
+  color: var(--vp-c-text-1);
+}
+
+.penx-archive__hero {
+  margin-bottom: 1.5rem;
+}
+
+.penx-archive__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  border: none;
+  font-size: clamp(1.5rem, 3.5vw, 1.875rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--vp-c-text-1);
+}
+
+.penx-archive__total {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vp-c-text-3);
+}
+
+.penx-archive__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 1.75rem;
+}
+
+.penx-archive__tab {
+  appearance: none;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.penx-archive__tab:hover {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+}
+
+.penx-archive__tab.is-active {
+  color: var(--vp-c-brand-1);
+  background: color-mix(in srgb, var(--vp-c-brand-1) 10%, transparent);
+  font-weight: 600;
+}
+
+.penx-archive__tab-count {
+  margin-left: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+.penx-archive__empty {
+  margin: 3rem 0;
+  color: var(--vp-c-text-3);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.penx-archive__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .penx-archive__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .penx-archive__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.penx-archive__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 196px;
+  padding: 1.35rem 1.4rem 1.2rem;
+  border: none;
+  border-radius: 18px;
+  background: var(--penx-archive-card-bg);
+  box-shadow: none;
+  text-decoration: none !important;
+  transition: transform 0.18s ease;
+}
+
+.penx-archive__card:hover {
+  background: var(--penx-archive-card-bg);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.penx-archive__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.penx-archive__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--vp-c-text-3);
+}
+
+.penx-archive__date {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.penx-archive__dot {
+  opacity: 0.7;
+}
+
+.penx-archive__badge {
+  color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--vp-c-text-3));
+}
+
+.penx-archive__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: color-mix(in srgb, var(--vp-c-brand-1) 55%, var(--vp-c-text-2));
+  line-height: 0;
+}
+
+.penx-archive__icon svg {
+  display: block;
+}
+
+.penx-archive__card-title {
+  margin: 0;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--vp-c-text-1);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.penx-archive__excerpt {
+  margin: 0.55rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.penx-archive__card-foot {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.penx-archive__tag {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--vp-c-brand-1);
+}
+
+.dark .Layout.penx-archive-page {
+  --penx-archive-page-bg: var(--vp-c-bg);
+  --penx-archive-card-bg: var(--vp-c-bg-alt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .penx-archive__card {
+    transition: none;
+  }
+
+  .penx-archive__card:hover {
+    transform: none;
+  }
+}
