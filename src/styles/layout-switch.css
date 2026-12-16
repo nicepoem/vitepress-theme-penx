@@ -34,10 +34,12 @@ html[layout-mode='bothWidthAdjustable'] {
     max-width: var(--vp-penx-full-width-max-width) !important;
   }
 
+  /* 勿再叠侧栏宽 padding：.title 已占侧栏列，否则搜索会被推到中间 */
   html[layout-mode='fullWidth'] .VPNavBar.has-sidebar > .wrapper > .container > .content {
-    padding-left: max(32px, var(--vp-sidebar-width)) !important;
+    padding-left: 32px !important;
     padding-right: 32px !important;
-    width: 100% !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
   }
 
   html[layout-mode='fullWidth'] .VPSidebar {
@@ -91,9 +93,10 @@ html[layout-mode='bothWidthAdjustable'] {
   }
 
   html[layout-mode='sidebarWidthAdjustableOnly'] .VPNavBar.has-sidebar > .wrapper > .container > .content {
-    padding-left: max(32px, var(--vp-sidebar-width)) !important;
+    padding-left: 32px !important;
     padding-right: 32px !important;
-    width: 100% !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
   }
 
   html[layout-mode='sidebarWidthAdjustableOnly'] .VPSidebar {
@@ -135,9 +138,10 @@ html[layout-mode='bothWidthAdjustable'] {
   }
 
   html[layout-mode='bothWidthAdjustable'] .VPNavBar.has-sidebar > .wrapper > .container > .content {
-    padding-left: max(32px, var(--vp-sidebar-width)) !important;
+    padding-left: 32px !important;
     padding-right: 32px !important;
-    width: 100% !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
   }
 
   html[layout-mode='bothWidthAdjustable'] .VPSidebar {
@@ -180,6 +184,13 @@ html[layout-mode='bothWidthAdjustable'] {
 
   html[layout-mode='bothWidthAdjustable'] .VPDoc .container {
     max-width: var(--vp-penx-doc-max-width);
+  }
+}
+
+/* 各布局下搜索始终靠左（紧贴 logo/侧栏列），导航与外观按钮仍靠右 */
+@media (min-width: 768px) {
+  html[layout-mode] .VPNavBar .content-body > .search {
+    margin-inline-end: auto;
   }
 }
 
