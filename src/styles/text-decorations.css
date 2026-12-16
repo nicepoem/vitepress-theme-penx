@@ -1,0 +1,15 @@
+/* ==高亮== */
+.vp-doc mark {
+  padding: 0.1em 0.25em;
+  border-radius: 4px;
+  background-color: var(--vp-c-yellow-soft);
+  color: inherit;
+}
+
+/* ++下划线++ */
+.vp-doc ins {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--vp-c-text-2);
+}

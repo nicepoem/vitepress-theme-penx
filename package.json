@@ -1,0 +1,50 @@
+{
+  "name": "vitepress-theme-penx",
+  "version": "0.1.0",
+  "description": "Penx — a VitePress default-theme extension with layout modes, sidebar collapse, Mermaid, and more",
+  "type": "module",
+  "license": "MIT",
+  "author": "nicepoem",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicepoem/vitepress-theme-penx.git"
+  },
+  "homepage": "https://github.com/nicepoem/vitepress-theme-penx#readme",
+  "bugs": {
+    "url": "https://github.com/nicepoem/vitepress-theme-penx/issues"
+  },
+  "keywords": [
+    "vitepress",
+    "vitepress-theme",
+    "penx",
+    "documentation"
+  ],
+  "files": [
+    "src",
+    "config",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./config": "./config/index.ts",
+    "./style.css": "./src/styles/index.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "vitepress": "1.6.4",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "markdown-it-ins": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-mathjax3": "4.3.2",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-checkbox": "^1.0.6",
+    "mermaid": "11.17.2",
+    "vitepress-infographic-preview": "1.1.1",
+    "vitepress-plugin-group-icons": "1.8.2",
+    "vitepress-plugin-mermaid": "2.0.17",
+    "vitepress-plugin-sidebar-resolve": "1.2.3"
+  }
+}

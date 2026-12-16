@@ -1,0 +1,58 @@
+import { withMermaid } from 'vitepress-plugin-mermaid'
+import type { UserConfig } from 'vitepress'
+import type { SidebarOption } from 'vitepress-plugin-sidebar-resolve'
+import { markdown as defaultMarkdown } from './markdown.ts'
+import { mermaid as defaultMermaid } from './mermaid.ts'
+import { createViteConfig } from './vite.ts'
+import { sidebarOption as defaultSidebarOption } from './sidebar.ts'
+
+export type PenxConfig = UserConfig & {
+  /** 覆盖自动侧栏策略（传入 vitepress-plugin-sidebar-resolve） */
+  penxSidebar?: SidebarOption
+}
+
+/**
+ * Penx 站点配置封装（对齐 Teek 的 defineTeekConfig）
+ * - 内置 markdown / mermaid / vite（侧栏、group-icons、Mermaid 别名）
+ * - 站点可覆盖任意 UserConfig 字段
+ */
+export function definePenxConfig(config: PenxConfig = {}) {
+  const { penxSidebar, markdown, mermaid, vite, ...rest } = config
+  const sidebarOption = penxSidebar ?? defaultSidebarOption
+  const baseVite = createViteConfig(sidebarOption)
+
+  return withMermaid({
+    markdown: markdown ?? defaultMarkdown,
+    mermaid: mermaid ?? defaultMermaid,
+    vite: {
+      ...baseVite,
+      ...vite,
+      resolve: {
+        ...baseVite.resolve,
+        ...vite?.resolve,
+        alias: {
+          ...(baseVite.resolve?.alias as Record<string, string> | undefined),
+          ...(vite?.resolve?.alias as Record<string, string> | undefined),
+        },
+      },
+      optimizeDeps: {
+        ...baseVite.optimizeDeps,
+        ...vite?.optimizeDeps,
+        include: [
+          ...(baseVite.optimizeDeps?.include ?? []),
+          ...(vite?.optimizeDeps?.include ?? []),
+        ],
+      },
+      plugins: [
+        ...(baseVite.plugins ?? []),
+        ...(vite?.plugins ?? []),
+      ],
+    },
+    ...rest,
+  })
+}
+
+export { markdown } from './markdown.ts'
+export { mermaid } from './mermaid.ts'
+export { sidebarOption } from './sidebar.ts'
+export { vite, createViteConfig } from './vite.ts'

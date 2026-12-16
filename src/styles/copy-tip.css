@@ -1,0 +1,55 @@
+/**
+ * Copy button / Copied tip
+ * Layout: plume (split pill); colors: VitePress vars
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-code-scrollbar-thumb: var(--vp-c-gray-3);
+  --vp-code-scrollbar-thumb-hover: var(--vp-c-gray-2);
+  --vp-code-copy-copied-text-content: '已复制';
+}
+
+.vp-doc [class*='language-'] > button.copy {
+  border: none;
+  border-radius: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: transparent;
+  background-size: 1.25rem;
+}
+
+.vp-doc [class*='language-'] > button.copy:hover,
+.vp-doc [class*='language-'] > button.copy.copied {
+  border-color: transparent;
+  background-color: var(--vp-code-copy-code-hover-bg);
+}
+
+.vp-doc [class*='language-'] > button.copy.copied,
+.vp-doc [class*='language-'] > button.copy:hover.copied {
+  border-radius: 0.5rem;
+  background-color: var(--vp-code-copy-code-hover-bg);
+  background-image: var(--vp-icon-copied);
+}
+
+.vp-doc [class*='language-'] > button.copy.copied::before,
+.vp-doc [class*='language-'] > button.copy:hover.copied::before {
+  position: absolute;
+  top: 0;
+  /*rtl:ignore*/
+  right: calc(100% + 0.25rem);
+  left: auto;
+  /*rtl:ignore*/
+  transform: none;
+  display: block;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.625rem;
+  width: fit-content;
+  height: 2.5rem;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: var(--vp-code-copy-code-active-text);
+  background-color: var(--vp-code-copy-code-hover-bg);
+  box-sizing: border-box;
+}

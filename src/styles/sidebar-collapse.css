@@ -1,0 +1,146 @@
+/* Teek 风格：侧边栏折叠触发器 */
+:root {
+  --vp-sidebar-trigger-offset: 10px;
+  --vp-sidebar-trigger-duration: 0.35s;
+  /* 侧栏折叠后正文最大宽度，避免超宽屏过宽 */
+  --vp-collapsed-content-max-width: 1200px;
+}
+
+.vp-sidebar-collapse {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .vp-sidebar-collapse {
+    position: fixed;
+    top: auto;
+    bottom: 40px;
+    /* left 由脚本按 .VPSidebar 实际右边缘同步，避免布局切换错位 */
+    left: calc(var(--vp-sidebar-width) + var(--vp-sidebar-trigger-offset));
+    z-index: calc(var(--vp-z-index-sidebar) + 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: var(--vp-c-text-2);
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    transition:
+      left var(--vp-sidebar-trigger-duration) ease-in-out,
+      color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .vp-sidebar-collapse:hover {
+    color: var(--vp-c-bg);
+    background-color: var(--vp-c-brand-1);
+    transform: scale(1.08);
+  }
+
+  .vp-sidebar-collapse:active {
+    transform: scale(0.96);
+  }
+
+  .vp-sidebar-collapse.collapsed {
+    left: var(--vp-sidebar-trigger-offset);
+  }
+
+  .vp-sidebar-collapse-icon {
+    display: block;
+  }
+
+  /* 为侧边栏 / 内容区 / 顶栏补过渡，折叠更自然 */
+  .VPSidebar {
+    transition:
+      transform var(--vp-sidebar-trigger-duration) ease-in-out,
+      opacity var(--vp-sidebar-trigger-duration) ease,
+      visibility var(--vp-sidebar-trigger-duration) !important;
+  }
+
+  .VPContent.has-sidebar {
+    transition: padding-left var(--vp-sidebar-trigger-duration) ease-in-out !important;
+  }
+
+  .VPNavBar.has-sidebar .content {
+    transition: padding-left var(--vp-sidebar-trigger-duration) ease-in-out !important;
+  }
+
+  /*
+   * VitePress 默认：标题 border-bottom + divider 左 padding 拼接成一条线。
+   * 折叠时若只改 divider padding，会与标题底边重叠成双线/错位。
+   * 折叠态改为单一全宽 divider，并隐藏标题底边。
+   */
+  .VPNavBar.has-sidebar .divider {
+    transition: padding-left var(--vp-sidebar-trigger-duration) ease-in-out !important;
+  }
+
+  /* 展开时等 divider 让出侧栏宽度后再恢复标题底边，避免过渡中双线 */
+  .VPNavBarTitle.has-sidebar .title {
+    transition: border-bottom-color 0s linear var(--vp-sidebar-trigger-duration) !important;
+  }
+
+  html.vp-sidebar-collapsed .VPSidebar {
+    transform: translateX(-100%) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html.vp-sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 48px !important;
+    padding-right: 0 !important;
+  }
+
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content {
+    padding-left: 48px !important;
+  }
+
+  /* 折叠后顶栏底部分割线铺满，避免与标题底边叠线 */
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar .divider {
+    padding-left: 0 !important;
+  }
+
+  html.vp-sidebar-collapsed .VPNavBarTitle.has-sidebar .title {
+    border-bottom-color: transparent !important;
+    transition: border-bottom-color 0s linear 0s !important;
+  }
+
+  /* 折叠后正文变宽，但仍限制最大宽度 */
+  html.vp-sidebar-collapsed .VPDoc .container {
+    max-width: none !important;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  html.vp-sidebar-collapsed .VPDoc .content {
+    max-width: none !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    margin: 0 !important;
+  }
+
+  html.vp-sidebar-collapsed .VPDoc.has-aside .content-container {
+    max-width: var(--vp-collapsed-content-max-width) !important;
+    width: 100%;
+    margin: 0 !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* 折叠后不再按 layout-max-width 居中留白，让内容继续变宽 */
+  html.vp-sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 48px !important;
+    padding-right: 0 !important;
+  }
+
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content {
+    padding-left: 48px !important;
+  }
+}
+

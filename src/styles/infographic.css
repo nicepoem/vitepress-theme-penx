@@ -1,0 +1,25 @@
+/* Infographic：固定铺满容器宽度，禁止平移/缩放滚动条 */
+.vp-doc .infographic-container .infographic {
+  overflow: hidden;
+  max-height: none;
+  min-height: 0;
+  height: auto;
+  align-items: stretch;
+  touch-action: none;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+.vp-doc .infographic-container .infographic svg {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  max-height: none;
+  transform: none !important;
+  transform-origin: center center !important;
+  cursor: default !important;
+  pointer-events: none;
+}

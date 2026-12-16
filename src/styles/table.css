@@ -1,0 +1,13 @@
+/* 表格铺满正文内容区宽度 */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  table-layout: auto;
+  overflow-x: auto;
+}
+
+.vp-doc th,
+.vp-doc td {
+  word-break: break-word;
+}
