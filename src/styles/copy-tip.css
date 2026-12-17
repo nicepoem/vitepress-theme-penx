@@ -1,12 +1,12 @@
 /**
  * Copy button / Copied tip
  * Layout: plume (split pill); colors: VitePress vars
+ * 文案由 markdown.codeCopyButton.copiedText 写入 data-copied（默认「已复制」）
  * -------------------------------------------------------------------------- */
 
 :root {
   --vp-code-scrollbar-thumb: var(--vp-c-gray-3);
   --vp-code-scrollbar-thumb-hover: var(--vp-c-gray-2);
-  --vp-code-copy-copied-text-content: '已复制';
 }
 
 .vp-doc [class*='language-'] > button.copy {

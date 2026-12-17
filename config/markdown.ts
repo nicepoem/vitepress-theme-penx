@@ -12,6 +12,11 @@ import { penxTimelinePlugin } from './timeline.ts'
 export const markdown: MarkdownOptions = {
   lineNumbers: true,
   math: true,
+  /** 代码块复制按钮中文文案（写入 button[data-copied]） */
+  codeCopyButton: {
+    tooltipText: '复制代码',
+    copiedText: '已复制',
+  },
   /** 自定义容器默认标题（::: info / tip / warning / danger / details） */
   container: {
     infoLabel: '信息',
@@ -23,6 +28,7 @@ export const markdown: MarkdownOptions = {
     importantLabel: '重要',
     cautionLabel: '小心',
   },
+
   config: (md) => {
     md.use(groupIconMdPlugin)
     penxTimelinePlugin(md)
