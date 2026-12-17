@@ -1,6 +1,6 @@
 {
   "name": "vitepress-theme-penx",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, Infographic, and more",
   "type": "module",
   "license": "MIT",

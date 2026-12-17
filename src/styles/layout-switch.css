@@ -266,11 +266,23 @@ html[layout-mode-animated='true'] .VPDoc:not(.has-sidebar) .container > .content
 
   html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar .content,
   html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar > .wrapper > .container > .content {
-    padding-left: 48px !important;
+    padding-left: 0 !important;
   }
 
   html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar {
     --vp-nav-col-offset: 0px;
+  }
+
+  /* 与 sidebar-collapse.css 一致：折叠后 logo 列收窄，搜索回右侧操作区 */
+  html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar > .wrapper > .container > .title {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    padding-left: 0 !important;
+  }
+
+  html.vp-sidebar-collapsed[layout-mode] .VPNavBar.has-sidebar .content-body > .search {
+    margin-inline-end: 0.75rem !important;
   }
 
   html.vp-sidebar-collapsed[layout-mode] .VPDoc .container {

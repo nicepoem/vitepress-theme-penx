@@ -85,6 +85,17 @@
     transition: border-bottom-color 0s linear var(--vp-sidebar-trigger-duration) !important;
   }
 
+  .VPNavBar.has-sidebar .title {
+    transition:
+      min-width var(--vp-sidebar-trigger-duration) ease-in-out,
+      max-width var(--vp-sidebar-trigger-duration) ease-in-out,
+      width var(--vp-sidebar-trigger-duration) ease-in-out;
+  }
+
+  .VPNavBar.has-sidebar .content-body > .search {
+    transition: margin-inline-end var(--vp-sidebar-trigger-duration) ease-in-out;
+  }
+
   html.vp-sidebar-collapsed .VPSidebar {
     transform: translateX(-100%) !important;
     opacity: 0 !important;
@@ -98,7 +109,26 @@
   }
 
   html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content {
-    padding-left: 48px !important;
+    padding-left: 0 !important;
+  }
+
+  /*
+   * 折叠后不再为 logo 预留侧栏同宽列，否则搜索会停在「原侧栏右缘」
+   * （看起来像贴在 logo 右侧的大空隙里）。title 收成自然宽度，
+   * 搜索取消 margin-inline-end:auto，与导航一起靠右。
+   */
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar .title {
+    min-width: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar {
+    --vp-nav-col-offset: 0px;
+  }
+
+  html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content-body > .search {
+    margin-inline-end: 0.75rem !important;
   }
 
   /* 折叠后顶栏底部分割线铺满，避免与标题底边叠线 */
@@ -140,7 +170,7 @@
   }
 
   html.vp-sidebar-collapsed .VPNavBar.has-sidebar .content {
-    padding-left: 48px !important;
+    padding-left: 0 !important;
   }
 }
 

@@ -62,7 +62,7 @@
   border-right: 1px solid var(--vp-code-block-divider-color);
 }
 
-/* —— 代码组：圆点挂在 tabs，内部恢复默认顶距 —— */
+/* —— 代码组：圆点与 tabs 同一行（左圆点 / 右标签），勿再叠 padding-top —— */
 .vp-doc .vp-code-group {
   border-radius: 10px;
   overflow: hidden;
@@ -70,15 +70,19 @@
 
 .vp-doc .vp-code-group .tabs {
   position: relative;
-  padding-top: 36px;
-  padding-left: 72px;
+  display: flex;
+  align-items: center;
+  /* 仅为三色圆点留左距，保持默认上下/右侧 padding */
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 3.75rem;
 }
 
 .vp-doc .vp-code-group .tabs::before {
   content: '';
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 50%;
+  left: 0.875rem;
   z-index: 3;
   width: 11px;
   height: 11px;
@@ -87,6 +91,7 @@
   box-shadow:
     18px 0 0 var(--penx-mac-yellow),
     36px 0 0 var(--penx-mac-green);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 

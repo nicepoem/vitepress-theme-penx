@@ -12,13 +12,14 @@ Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏
 
 ```bash
 pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.1
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.2
 ```
 
 ### 兼容矩阵
 
 | Penx | VitePress（peer） | 安装 |
 | --- | --- | --- |
+| 0.2.2 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.2` |
 | 0.2.1 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.1` |
 
 Penx 走独立 semver；`peerDependencies.vitepress` **精确钉死**当前验证过的官方版本（alpha 期间不用 `^`）。升级时两边一起改，不要只升一边。
