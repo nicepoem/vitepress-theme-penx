@@ -124,50 +124,17 @@ function createViteConfig(sidebarOption2 = sidebarOption) {
 }
 var vite = createViteConfig();
 
-// config/private-page.ts
-function isPrivateEnabled(raw) {
-  return !!raw && raw !== false && typeof raw === "object";
-}
-function applyPenxPrivatePageData(pageData, penxPrivate) {
-  if (pageData.frontmatter.private !== true)
-    return;
-  if (!isPrivateEnabled(penxPrivate))
-    return;
-  if (penxPrivate.autoExcludeSearch !== false && pageData.frontmatter.search === void 0)
-    pageData.frontmatter.search = false;
-  const redirect = penxPrivate.noscriptRedirect?.trim();
-  if (!redirect)
-    return;
-  const head = pageData.frontmatter.head ??= [];
-  const already = head.some(
-    (item) => Array.isArray(item) && item[0] === "noscript" && String(item[2] || "").includes("http-equiv")
-  );
-  if (already)
-    return;
-  const safeUrl = redirect.replace(/"/g, "&quot;");
-  head.push([
-    "noscript",
-    {},
-    `<meta http-equiv="refresh" content="0; url=${safeUrl}">`
-  ]);
-}
-
 // config/index.ts
 function definePenxConfig(config = {}) {
-  const { penxSidebar, markdown: markdown2, vite: vite2, themeConfig, transformPageData, ...rest } = config;
+  const { penxSidebar, markdown: markdown2, vite: vite2, themeConfig, ...rest } = config;
   const sidebarOption2 = penxSidebar ?? sidebarOption;
   const baseVite = createViteConfig(sidebarOption2);
-  const penxPrivate = themeConfig?.penxPrivate;
   return {
     ...rest,
     markdown: markdown2 ?? markdown,
     themeConfig: {
       search,
       ...themeConfig
-    },
-    transformPageData(pageData, ctx) {
-      transformPageData?.(pageData, ctx);
-      applyPenxPrivatePageData(pageData, penxPrivate);
     },
     vite: {
       ...baseVite,
@@ -196,6 +163,6 @@ function definePenxConfig(config = {}) {
   };
 }
 
-export { applyPenxPrivatePageData, createViteConfig, definePenxConfig, markdown, search, sidebarOption, vite };
+export { createViteConfig, definePenxConfig, markdown, search, sidebarOption, vite };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

@@ -138,3 +138,17 @@
     max-width: 50vw;
   }
 }
+
+/* 顶栏已展示更新日期 → 隐藏页脚 Last updated（结构重复） */
+html.penx-hide-doc-last-updated .VPDocFooter .last-updated {
+  display: none;
+}
+
+html.penx-hide-doc-last-updated .VPDocFooter .edit-info:not(:has(.edit-link)) {
+  display: none;
+}
+
+/* 页脚仍显示时，补上冒号与时间之间的空隙 */
+.VPLastUpdated time {
+  margin-inline-start: 0.35em;
+}

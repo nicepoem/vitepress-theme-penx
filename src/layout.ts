@@ -6,11 +6,10 @@ import BackToTop from './BackToTop.vue'
 import ThemeEnhance from './theme-enhance/ThemeEnhance.vue'
 import DocTopBar from './breadcrumb/DocTopBar.vue'
 import SiteFooter from './footer/SiteFooter.vue'
-import PrivateGate from './private/PrivateGate.vue'
 import { setupGlobalScrollbar, setupSidebarScrollbar } from './customScrollbar'
 import { setupDisableTitleTooltips } from './disableTitleTooltips'
 
-/** 自定义 Layout：滚动条 + 侧栏折叠 + 返回顶部 + 顶栏 + 主题增强 + 增强页脚 + 私密门禁 */
+/** 自定义 Layout：滚动条 + 侧栏折叠 + 返回顶部 + 顶栏 + 主题增强 + 增强页脚 */
 export const Layout = defineComponent({
   name: 'ThemeLayout',
   setup() {
@@ -38,7 +37,7 @@ export const Layout = defineComponent({
     return () =>
       h(DefaultTheme.Layout, null, {
         // https://vitepress.dev/guide/extending-default-theme#layout-slots
-        'layout-top': () => [h(SidebarCollapse), h(BackToTop), h(PrivateGate)],
+        'layout-top': () => [h(SidebarCollapse), h(BackToTop)],
         'nav-bar-content-after': () => h(ThemeEnhance),
         'doc-before': () => h(DocTopBar),
         'layout-bottom': () => h(SiteFooter),

@@ -12,16 +12,15 @@ Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏
 
 ```bash
 pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
-pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.3
+pnpm add -D github:nicepoem/vitepress-theme-penx#v0.3.0
 ```
 
 ### 兼容矩阵
 
 | Penx | VitePress（peer） | 安装 |
 | --- | --- | --- |
+| 0.3.0 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.3.0` |
 | 0.2.3 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.3` |
-| 0.2.2 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.2` |
-| 0.2.1 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.1` |
 
 Penx 走独立 semver；`peerDependencies.vitepress` **精确钉死**当前验证过的官方版本（alpha 期间不用 `^`）。升级时两边一起改，不要只升一边。
 
@@ -74,48 +73,6 @@ export default definePenxConfig({
 ```
 
 单页不参与索引：frontmatter 加 `search: false`。
-
-### 私密文章 / 登录页
-
-参考 Teek：静态站前端门禁（**防君子不防小人**）。开启后，`private: true` 的文章在未登录时显示登录页并隐藏正文。
-
-```ts
-export default definePenxConfig({
-  themeConfig: {
-    penxPrivate: {
-      enabled: true,
-      expire: '1d',
-      autoExcludeSearch: true,
-      showLogout: true,
-      noscriptRedirect: 'https://example.com/',
-      pages: [{ username: 'penx', password: 'penx' }],
-      realm: {
-        guide: [{ username: 'guide', password: 'guide' }],
-      },
-    },
-  },
-})
-```
-
-`definePenxConfig` 会为私密页自动处理：`search: false`（可 frontmatter 覆盖）以及 `noscriptRedirect` 注入。
-
-文章 frontmatter：
-
-```md
----
-private: true
-username: penx
-password: penx
-# 或 realm: guide / privateRealm: guide
-# 或 loginInfo: [{ username: 'a', password: 'b' }]
----
-```
-
-独立登录页预览可挂载全局组件：
-
-```md
-<PenxLoginPage />
-```
 
 ### 面包屑与文章信息
 
@@ -212,7 +169,7 @@ pnpm docs:dev
 | 主题功能 / 破坏性改动 | **minor**（`0.y` 阶段） |
 | VP 正式 `2.0.0` | Penx `2.0.0`，peer 改为 `^2.0.0` |
 
-跟进官方时：改精确 peer → 回归（首页 / 侧栏 / 布局 / 主题色 / 搜索 / 私密 / build）→ `pnpm build` → 升版本 → 同步主题仓 → 打 `vX.Y.Z` → 更新兼容矩阵 → 消费方成对升级。
+跟进官方时：改精确 peer → 回归（首页 / 侧栏 / 布局 / 主题色 / 搜索 / build）→ `pnpm build` → 升版本 → 同步主题仓 → 打 `vX.Y.Z` → 更新兼容矩阵 → 消费方成对升级。
 
 完整清单与「明确不做」见模板仓文档：[版本对齐与发版](https://github.com/nicepoem/vitpress-theme-penx-template/blob/main/docs/theme/13.versioning.md)。
 
