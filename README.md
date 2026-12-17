@@ -8,16 +8,20 @@ Penx — VitePress **2.0.0-alpha.21** 默认主题扩展：布局模式、侧栏
 
 ## 安装
 
-请钉 **GitHub tag**（不要用相对路径 `link:` / `file:`，也不要长期跟 `main`）：
+请钉 **GitHub tag**（不要用相对路径 `link:` / `file:`，也不要长期跟 `main`）。**Penx tag 与 VitePress 必须成对安装。**
 
 ```bash
 pnpm add -D vitepress@2.0.0-alpha.21 vue@3.5.47
 pnpm add -D github:nicepoem/vitepress-theme-penx#v0.2.1
 ```
 
-升级时只改 tag，例如 `#v0.2.2`。
+### 兼容矩阵
 
-Penx 面向 **VitePress `2.0.0-alpha.21`**（与 `peerDependencies` 对齐）。升级 VitePress 后请本地验证侧栏折叠、主题色与首页。
+| Penx | VitePress（peer） | 安装 |
+| --- | --- | --- |
+| 0.2.1 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.2.1` |
+
+Penx 走独立 semver；`peerDependencies.vitepress` **精确钉死**当前验证过的官方版本（alpha 期间不用 `^`）。升级时两边一起改，不要只升一边。
 
 `vitepress-theme-penx/config` 发布为 **JS**（`dist/config`），避免 Node 在 `node_modules` 内剥 TypeScript 类型失败。主题客户端仍由 Vite 加载 `src`。
 
@@ -198,12 +202,17 @@ pnpm docs:dev
 
 本地临时联调可用 `pnpm link`，不要写进消费项目的长期 `package.json`。
 
-## 发版
+## 版本对齐与发版（维护者）
 
-1. 在 `packages/vitepress-theme-penx` 改版本号，执行 `pnpm build`
-2. 将本包目录（含 `dist/`）同步到 GitHub 主题仓根目录
-3. 提交并打 tag：`vX.Y.Z`，推送 tag
-4. 消费方：`pnpm add -D github:nicepoem/vitepress-theme-penx#vX.Y.Z`
+| 情况 | Penx 版本 |
+| --- | --- |
+| 只跟进 VP alpha，主题 API 不变 | **patch**（改 peer + 回归） |
+| 主题功能 / 破坏性改动 | **minor**（`0.y` 阶段） |
+| VP 正式 `2.0.0` | Penx `2.0.0`，peer 改为 `^2.0.0` |
+
+跟进官方时：改精确 peer → 回归（首页 / 侧栏 / 布局 / 主题色 / 搜索 / 私密 / build）→ `pnpm build` → 升版本 → 同步主题仓 → 打 `vX.Y.Z` → 更新兼容矩阵 → 消费方成对升级。
+
+完整清单与「明确不做」见模板仓文档：[版本对齐与发版](https://github.com/nicepoem/vitpress-theme-penx-template/blob/main/docs/theme/13.versioning.md)。
 
 ## License
 
