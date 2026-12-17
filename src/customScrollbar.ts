@@ -306,3 +306,45 @@ export function setupSidebarScrollbar() {
     observeTargets: [el],
   })
 }
+
+let codeBlockDisposers: Disposer[] = []
+
+/** 代码块横向滚动条：与全局 / 侧栏同一套自定义样式 */
+export function setupCodeBlockScrollbars() {
+  if (typeof window === 'undefined')
+    return
+
+  codeBlockDisposers.forEach(dispose => dispose())
+  codeBlockDisposers = []
+
+  const blocks = document.querySelectorAll<HTMLElement>('.vp-doc div[class*="language-"]')
+
+  blocks.forEach((wrap) => {
+    const pre = wrap.querySelector(':scope > pre') as HTMLElement | null
+    if (!pre)
+      return
+
+    const dispose = mountScrollbar({
+      container: wrap,
+      mountTarget: wrap,
+      axis: 'x',
+      trackExtraClass: 'is-code',
+      getMetrics: () => ({
+        scrollSize: pre.scrollWidth,
+        clientSize: pre.clientWidth,
+        scrollPos: pre.scrollLeft,
+      }),
+      setScroll: (pos) => {
+        pre.scrollLeft = pos
+      },
+      bindScroll: (handler) => {
+        pre.addEventListener('scroll', handler, { passive: true })
+        return () => pre.removeEventListener('scroll', handler)
+      },
+      observeTargets: [pre, wrap],
+    })
+
+    if (dispose)
+      codeBlockDisposers.push(dispose)
+  })
+}
