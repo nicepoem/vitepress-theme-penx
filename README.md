@@ -7,13 +7,14 @@ Penx 基于 VitePress **2.0.0-alpha.21** 默认主题，支持布局切换、侧
 ## 安装
 
 ```bash
-pnpm add -D vitepress-theme-penx@0.4.0 vitepress@2.0.0-alpha.21 vue@3.5.47
+pnpm add -D vitepress-theme-penx@0.4.1 vitepress@2.0.0-alpha.21 vue@3.5.47
 ```
 
 ### 兼容矩阵
 
 | Penx | VitePress（peer） | 安装 |
 | --- | --- | --- |
+| 0.4.1 | 2.0.0-alpha.21 | `vitepress-theme-penx@0.4.1` |
 | 0.4.0 | 2.0.0-alpha.21 | `vitepress-theme-penx@0.4.0` |
 | 0.3.1 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.3.1` |
 | 0.3.0 | 2.0.0-alpha.21 | `github:nicepoem/vitepress-theme-penx#v0.3.0` |
