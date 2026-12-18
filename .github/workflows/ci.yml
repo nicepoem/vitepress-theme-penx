@@ -41,7 +41,13 @@ jobs:
         if: matrix.node == 24 && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: pnpm check:upstream
       - name: Smoke test new VitePress without changing supported versions
-        if: steps.upstream.outputs.candidate != ''
+        if: steps.upstream.outputs.candidates != ''
         env:
-          PENX_TEST_VITEPRESS: ${{ steps.upstream.outputs.candidate }}
-        run: pnpm exec node scripts/test-package.mjs
+          CANDIDATES: ${{ steps.upstream.outputs.candidates }}
+        run: |
+          status=0
+          for version in $CANDIDATES; do
+            echo "Testing VitePress $version"
+            PENX_TEST_VITEPRESS="$version" pnpm exec node scripts/test-package.mjs || status=1
+          done
+          exit "$status"

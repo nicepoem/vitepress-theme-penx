@@ -22,6 +22,9 @@ writeFileSync(join(site, 'package.json'), JSON.stringify({
 }))
 copyFileSync('pnpm-workspace.yaml', join(site, 'pnpm-workspace.yaml'))
 pnpm(site, 'install', '--prefer-offline')
+const installed = name => JSON.parse(readFileSync(join(site, 'node_modules', name, 'package.json'), 'utf8')).version
+assert.equal(installed(pkg.name), pkg.version)
+assert.equal(installed('vitepress'), vitepress)
 execFileSync(process.execPath, ['--test', 'penx.test.mjs'], { cwd: site, stdio: 'inherit' })
 console.log('Verified', tarball)
 if (process.env.PENX_ARTIFACT === '1') copyFileSync(join(site, tarball), tarball)

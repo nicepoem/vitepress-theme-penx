@@ -39,7 +39,7 @@
     "build": "tsup",
     "typecheck": "vue-tsc --noEmit",
     "prepack": "npm run build",
-    "test": "pnpm typecheck && pnpm build && node scripts/test-package.mjs",
+    "test": "node --test tests/versions.test.mjs && pnpm typecheck && pnpm build && node scripts/test-package.mjs",
     "check:upstream": "node scripts/check-upstream.mjs"
   },
   "peerDependencies": {
