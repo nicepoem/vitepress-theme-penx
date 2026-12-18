@@ -1,0 +1,47 @@
+name: Theme checks
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - name: Check tag against package version
+        if: github.ref_type == 'tag'
+        run: node -e "require('assert').strictEqual(process.env.GITHUB_REF_NAME, 'v'+require('./package.json').version)"
+      - run: pnpm test
+        env:
+          PENX_ARTIFACT: '1'
+      - run: git diff --exit-code -- dist/config
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 24 && github.ref_type == 'tag'
+        with:
+          name: penx-package
+          path: vitepress-theme-penx-*.tgz
+          if-no-files-found: error
+      - id: upstream
+        if: matrix.node == 24 && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: pnpm check:upstream
+      - name: Smoke test new VitePress without changing supported versions
+        if: steps.upstream.outputs.candidate != ''
+        env:
+          PENX_TEST_VITEPRESS: ${{ steps.upstream.outputs.candidate }}
+        run: pnpm exec node scripts/test-package.mjs

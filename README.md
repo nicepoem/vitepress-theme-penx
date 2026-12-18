@@ -177,30 +177,19 @@ export default definePenxConfig({
 
 单页可用 `footer: false` 关闭页脚。站内链接请使用 `links`，以便适配子目录和 `cleanUrls`。站点计时在浏览器挂载后开始。
 
-## 本仓库开发（monorepo）
+## 开发与兼容性
 
-主题在 `packages/vitepress-theme-penx`，根 `package.json` 通过 `workspace:*` 引用；内容在 `docs/`（`srcDir`）：
+本仓库独立维护主题。使用 Node.js 22.12+ 和 pnpm 12.11.2。
 
 ```bash
-pnpm install
-pnpm --filter vitepress-theme-penx build   # 生成 dist/config
+pnpm install --frozen-lockfile
 pnpm test
-pnpm docs:dev
+pnpm check:upstream
 ```
 
-本地临时联调可用 `pnpm link`，不要写进消费项目的长期 `package.json`。
+测试会构建配置、打包并在临时站点安装，验证根路径和子路径部署。自动侧栏依赖 vitepress-plugin-sidebar-resolve 1.2.3，该插件声明支持 VitePress 1.x。仓库仅对这一依赖放宽版本告警，通过实际构建检查当前 Alpha 版本。其他项目仍可能看到安装警告。
 
-## 版本对齐与发版（维护者）
-
-| 情况 | Penx 版本 |
-| --- | --- |
-| 只跟进 VP alpha，主题 API 不变 | **patch**（改 peer + 回归） |
-| 主题功能 / 破坏性改动 | **minor**（`0.y` 阶段） |
-| VP 正式 `2.0.0` | Penx `2.0.0`，peer 改为 `^2.0.0` |
-
-跟进官方时：改精确 peer → 回归（首页 / 侧栏 / 布局 / 主题色 / 搜索 / build）→ `pnpm build` → 升版本 → 同步主题仓 → 打 `vX.Y.Z` → 更新兼容矩阵 → 消费方成对升级。
-
-发布前在模板根目录运行 `pnpm test` 和 `pnpm docs:build`，确认配置构建产物已同步。
+Penx 独立编号。预发布阶段仅支持已验证的 VitePress 精确版本。定时检查只试建候选版本，升级需要维护者审核。详见[维护说明](https://github.com/nicepoem/vitepress-theme-penx/blob/main/CONTRIBUTING.md)。
 
 ## License
 
