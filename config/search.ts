@@ -1,9 +1,17 @@
+import { searchTerms } from './articles.ts'
 import type { DefaultTheme } from 'vitepress'
 
 /** VitePress 内置本地搜索（minisearch）默认配置，中文 UI */
 export const search: DefaultTheme.Config['search'] = {
   provider: 'local',
   options: {
+    async _render(raw, env, md) {
+      const html = await md.renderAsync(raw, env)
+      const fm = env.frontmatter ?? {}
+      if (fm.search === false) return ''
+      const terms = [searchTerms(fm), html.includes('侧边栏') ? '侧栏' : ''].join(' ')
+      return html.replace(/<\/h[1-6]>/i, end => end + ' ' + terms + ' ')
+    },
     detailedView: true,
     translations: {
       button: {

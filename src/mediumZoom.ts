@@ -1,36 +1,39 @@
-import { nextTick, onMounted, watch } from 'vue'
-import { useRoute } from 'vitepress'
-import mediumZoom, { type Zoom } from 'medium-zoom'
+import { onMounted, onUnmounted } from 'vue'
+import { onContentUpdated, useData } from 'vitepress'
+import type { Zoom } from 'medium-zoom'
+import type { PenxThemeConfig } from './breadcrumb/types'
 
 /** 正文图片：排除链接内图片、徽章图（避免误放大） */
 const SELECTOR =
-  '.vp-doc :not(a) > img:not([src*="img.shields.io"]):not(.penx-no-zoom)'
-
-let zoom: Zoom | undefined
-
-function refreshZoom() {
-  zoom ??= mediumZoom({
-    background: 'var(--vp-c-bg)',
-  })
-  zoom.detach()
-  zoom.attach(SELECTOR)
-}
+  '.vp-doc img:not(a img, button img, [src*="img.shields.io"], .penx-no-zoom)'
 
 /** 在主题 setup 中调用：点击正文图片放大预览 */
 export function setupMediumZoom() {
-  if (import.meta.env.SSR)
-    return
+  const { theme } = useData<PenxThemeConfig>()
+  let zoom: Zoom | undefined
+  let revision = 0
 
-  const route = useRoute()
+  async function refresh() {
+    const current = ++revision
+    zoom?.detach()
+    if (theme.value.penx?.mediumZoom === false || !document.querySelector(SELECTOR))
+      return
+    if (!zoom) {
+      const { default: mediumZoom } = await import('medium-zoom')
+      if (current !== revision)
+        return
+      zoom = mediumZoom({ background: 'var(--vp-c-bg)' })
+    }
+    zoom.attach(SELECTOR)
+  }
 
   onMounted(() => {
-    nextTick(refreshZoom)
+    refresh()
+    onContentUpdated(refresh)
   })
 
-  watch(
-    () => route.path,
-    () => {
-      nextTick(refreshZoom)
-    },
-  )
+  onUnmounted(() => {
+    revision++
+    zoom?.detach()
+  })
 }

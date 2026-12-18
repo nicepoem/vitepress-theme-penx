@@ -8,6 +8,7 @@ import {
 
 export interface BreadcrumbItem {
   text: string
+  current?: boolean
   link?: string
 }
 
@@ -64,18 +65,22 @@ export function useBreadcrumb(
     for (const part of parts) {
       acc += `/${part}`
       crumbs.push({
-        text: stripIndexPrefix(part),
-        link: withBase(`${acc}/`),
+        text: opts.labels[acc.slice(1)] ?? stripIndexPrefix(part),
+        link: page.value.frontmatter.penxIndexes?.includes(acc) ? withBase(acc + '/') : undefined,
       })
     }
 
-    if (opts.showCurrentName) {
+    if (fileName === 'index.md' && crumbs.length) {
+      const last = crumbs[crumbs.length - 1]
+      last.link = undefined
+      last.current = true
+      if (opts.showCurrentName) last.text = page.value.title || last.text
+    }
+    else if (opts.showCurrentName) {
       const base = fileName.replace(/\.md$/i, '')
-      const isIndex = /^index$/i.test(base)
       crumbs.push({
-        text: isIndex
-          ? (page.value.title || stripIndexPrefix(parts[parts.length - 1] || base))
-          : (page.value.title || stripIndexPrefix(base)),
+        current: true,
+        text: frontmatter.value.breadcrumbTitle || page.value.title || stripIndexPrefix(base),
       })
     }
 

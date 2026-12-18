@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
-import { useBreadcrumb } from './useBreadcrumb'
+import { withBase } from 'vitepress'
+import type { BreadcrumbItem } from './useBreadcrumb'
 import PenxIcon from './PenxIcon.vue'
-import type { PenxThemeConfig } from './types'
+import type { PenxBreadcrumbOptions } from './types'
 
-const { page, frontmatter, theme } = useData<PenxThemeConfig>()
-const { options, items } = useBreadcrumb(page, frontmatter, theme)
-
-const homeHref = computed(() => withBase('/'))
+defineProps<{
+  items: BreadcrumbItem[]
+  options: Required<PenxBreadcrumbOptions>
+}>()
 </script>
 
 <template>
@@ -21,7 +20,7 @@ const homeHref = computed(() => withBase('/'))
       <li class="penx-breadcrumb__item">
         <a
           class="penx-breadcrumb__link penx-breadcrumb__home"
-          :href="homeHref"
+          :href="withBase('/')"
           :aria-label="options.homeLabel"
         >
           <PenxIcon
@@ -39,14 +38,14 @@ const homeHref = computed(() => withBase('/'))
         class="penx-breadcrumb__item"
       >
         <a
-          v-if="item.link && index < items.length - 1"
+          v-if="item.link"
           class="penx-breadcrumb__link"
           :href="item.link"
         >{{ item.text }}</a>
         <span
           v-else
           class="penx-breadcrumb__current"
-          :aria-current="index === items.length - 1 ? 'page' : undefined"
+          :aria-current="item.current ? 'page' : undefined"
         >{{ item.text }}</span>
         <span
           v-if="index < items.length - 1"

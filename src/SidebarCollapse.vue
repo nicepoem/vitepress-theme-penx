@@ -16,10 +16,11 @@ const buttonEl = ref<HTMLButtonElement | null>(null)
 
 let media: MediaQueryList | undefined
 let raf = 0
+let syncTimer = 0
 let mo: MutationObserver | undefined
 
 function syncDom() {
-  document.documentElement.classList.toggle('vp-sidebar-collapsed', collapsed.value)
+  document.documentElement.classList.toggle('vp-sidebar-collapsed', collapsed.value && isDesktop.value && hasSidebar.value)
 }
 
 function persist() {
@@ -53,10 +54,11 @@ function syncButtonLeft() {
 }
 
 function scheduleSync() {
+  clearTimeout(syncTimer)
   cancelAnimationFrame(raf)
   raf = requestAnimationFrame(() => {
     syncButtonLeft()
-    window.setTimeout(syncButtonLeft, 360)
+    syncTimer = window.setTimeout(syncButtonLeft, 360)
   })
 }
 
@@ -106,6 +108,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', scheduleSync)
   mo?.disconnect()
   cancelAnimationFrame(raf)
+  clearTimeout(syncTimer)
   document.documentElement.classList.remove('vp-sidebar-collapsed')
 })
 
@@ -133,6 +136,7 @@ watch(
     class="vp-sidebar-collapse"
     :class="{ collapsed }"
     :aria-label="collapsed ? '展开侧边栏' : '折叠侧边栏'"
+    :aria-expanded="!collapsed"
     @click="toggle"
   >
     <svg

@@ -43,7 +43,15 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-if="visible" class="penx-doc-top">
-    <ArticleBreadcrumb class="penx-doc-top__breadcrumb" />
-    <ArticleMeta class="penx-doc-top__meta" />
+    <ArticleBreadcrumb
+      class="penx-doc-top__breadcrumb"
+      :items="breadcrumb.items.value"
+      :options="breadcrumb.options.value"
+    />
+    <ArticleMeta
+      class="penx-doc-top__meta"
+      :items="meta.items.value"
+      :show-icon="meta.options.value.showIcon"
+    />
   </div>
 </template>

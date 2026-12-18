@@ -1,7 +1,7 @@
 {
   "name": "vitepress-theme-penx",
   "version": "0.3.1",
-  "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, Infographic, and more",
+  "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, and article archives",
   "type": "module",
   "license": "MIT",
   "author": "nicepoem",
@@ -37,6 +37,7 @@
   },
   "scripts": {
     "build": "tsup",
+    "typecheck": "vue-tsc --noEmit",
     "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
@@ -51,15 +52,16 @@
     "markdown-it-mathjax3": "4.3.2",
     "markdown-it-sub": "^2.0.0",
     "markdown-it-sup": "^2.0.0",
-    "markdown-it-task-checkbox": "^1.0.6",
     "medium-zoom": "^1.1.2",
-    "vitepress-infographic-preview": "1.1.1",
     "vitepress-plugin-group-icons": "1.8.2",
     "vitepress-plugin-sidebar-resolve": "1.2.3"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
     "@types/markdown-it-container": "^4.0.1",
     "tsup": "^9.0.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "8.4.3",
+    "vue-tsc": "^3.2.0"
   }
 }

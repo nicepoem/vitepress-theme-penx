@@ -1,141 +1,30 @@
-/**
- * Global custom scrollbar (vuepress-theme-plume style)
- * + code-block horizontal bar (same thumb / hover / fade as global)
- * -------------------------------------------------------------------------- */
+/* 由浏览器处理溢出、拖动和位置同步。高对比度模式保留系统样式。 */
+@media screen and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    html:has(.Layout.penx-scrollbars)::-webkit-scrollbar,
+    .penx-scrollbars :is(.VPSidebar, .vp-doc div[class*='language-'] > pre)::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+      background: transparent;
+    }
 
-/* 状态 class 在 body，避免频繁改动 html class */
-html:has(body.has-custom-scrollbar) {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+    html:has(.Layout.penx-scrollbars)::-webkit-scrollbar-thumb,
+    .penx-scrollbars :is(.VPSidebar, .vp-doc div[class*='language-'] > pre)::-webkit-scrollbar-thumb {
+      background-color: var(--vp-code-scrollbar-thumb);
+      border-radius: 3px;
+    }
 
-html:has(body.has-custom-scrollbar)::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
+    html:has(.Layout.penx-scrollbars)::-webkit-scrollbar-thumb:hover,
+    .penx-scrollbars :is(.VPSidebar, .vp-doc div[class*='language-'] > pre)::-webkit-scrollbar-thumb:hover {
+      background-color: var(--vp-code-scrollbar-thumb-hover);
+    }
+  }
 
-body.has-custom-scrollbar .vp-custom-scrollbar.is-global {
-  position: fixed;
-  z-index: calc(var(--vp-z-index-nav) + 1);
-  top: calc(var(--vp-nav-height, 64px) + 8px);
-  right: 4px;
-  bottom: 8px;
-  width: 6px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-body.has-custom-scrollbar:hover .vp-custom-scrollbar.is-global,
-body.is-scrollbar-active .vp-custom-scrollbar.is-global {
-  pointer-events: auto;
-  opacity: 1;
-}
-
-/* 侧边栏：隐藏原生滚动条，使用与全局相同的自定义条 */
-.VPSidebar.has-custom-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.VPSidebar.has-custom-scrollbar::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.VPSidebar.has-custom-scrollbar .vp-custom-scrollbar.is-sidebar {
-  position: absolute;
-  z-index: 2;
-  top: calc(var(--vp-nav-height, 64px) + 8px);
-  right: 2px;
-  bottom: 8px;
-  width: 6px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.VPSidebar.has-custom-scrollbar:hover .vp-custom-scrollbar.is-sidebar,
-.VPSidebar.is-scrollbar-active .vp-custom-scrollbar.is-sidebar {
-  pointer-events: auto;
-  opacity: 1;
-}
-
-/* 代码块：隐藏原生横条，挂载与全局同风格的自定义横条 */
-.vp-doc div[class*='language-'].has-custom-scrollbar {
-  overflow-x: hidden;
-}
-
-.vp-doc div[class*='language-'].has-custom-scrollbar > pre {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.vp-doc div[class*='language-'].has-custom-scrollbar > pre::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.vp-doc div[class*='language-'] .vp-custom-scrollbar.is-code {
-  position: absolute;
-  z-index: 2;
-  left: 10px;
-  right: 10px;
-  bottom: 6px;
-  height: 6px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.vp-doc div[class*='language-']:hover .vp-custom-scrollbar.is-code,
-.vp-doc div[class*='language-'].is-scrollbar-active .vp-custom-scrollbar.is-code {
-  pointer-events: auto;
-  opacity: 1;
-}
-
-.vp-custom-scrollbar[hidden] {
-  display: none;
-}
-
-.vp-custom-scrollbar-thumb {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: auto;
-  cursor: grab;
-  background-color: var(--vp-code-scrollbar-thumb);
-  border-radius: 3px;
-  transition: background-color 0.15s ease;
-}
-
-.vp-custom-scrollbar.is-vertical .vp-custom-scrollbar-thumb {
-  width: 100%;
-}
-
-.vp-custom-scrollbar.is-horizontal .vp-custom-scrollbar-thumb {
-  height: 100%;
-}
-
-.vp-custom-scrollbar-thumb:hover {
-  background-color: var(--vp-code-scrollbar-thumb-hover);
-}
-
-body.vp-custom-scrollbar-dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
-body.vp-custom-scrollbar-dragging .vp-custom-scrollbar-thumb {
-  cursor: grabbing;
-  background-color: var(--vp-code-scrollbar-thumb-hover);
-}
-
-@media print {
-  .vp-custom-scrollbar {
-    display: none !important;
+  @supports not selector(::-webkit-scrollbar) {
+    html:has(.Layout.penx-scrollbars),
+    .penx-scrollbars :is(.VPSidebar, .vp-doc div[class*='language-'] > pre) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--vp-code-scrollbar-thumb) transparent;
+    }
   }
 }

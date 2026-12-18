@@ -9,6 +9,8 @@ export type { PenxFriendLink } from '../friends/types'
 export interface PenxBreadcrumbOptions {
   /** 是否启用面包屑 @default true */
   enabled?: boolean
+  /** 相对目录路径到显示名的映射 */
+  labels?: Record<string, string>
   /** 最后一列是否显示当前文章名 @default false */
   showCurrentName?: boolean
   /** 分隔符 @default '/' */
@@ -41,12 +43,26 @@ export interface PenxArticleMetaOptions {
   showReadingTime?: boolean
   /** 日期格式 @default 'yyyy-MM-dd' */
   dateFormat?: 'yyyy-MM-dd' | 'yyyy-MM-dd hh:mm:ss'
+  /** 带时间的日期统一使用站点时区，避免服务端与客户端跨日。 */
+  timeZone?: string
   /** 阅读速度（字/分钟），用于估算时长 @default 300 */
   wordsPerMinute?: number
 }
 
+/** 主题功能默认开启。面包屑和文章信息使用已有的独立配置。 */
+export interface PenxFeatures {
+  related?: boolean
+  readingMemory?: boolean
+  mediumZoom?: boolean
+  customScrollbar?: boolean
+  backToTop?: boolean
+  sidebarCollapse?: boolean
+  themeEnhance?: boolean
+}
+
 /** Penx 扩展的 themeConfig */
 export type PenxThemeConfig = DefaultTheme.Config & {
+  penx?: PenxFeatures
   breadcrumb?: PenxBreadcrumbOptions | false
   /** 全局默认作者；可被页面 frontmatter.author 覆盖 */
   author?: PenxAuthor | string
@@ -60,6 +76,7 @@ export type PenxThemeConfig = DefaultTheme.Config & {
 
 export const defaultBreadcrumbOptions: Required<PenxBreadcrumbOptions> = {
   enabled: true,
+  labels: {},
   showCurrentName: false,
   separator: '/',
   homeLabel: '首页',
@@ -74,5 +91,6 @@ export const defaultArticleMetaOptions: Required<PenxArticleMetaOptions> = {
   showWordCount: true,
   showReadingTime: true,
   dateFormat: 'yyyy-MM-dd',
+  timeZone: 'Asia/Shanghai',
   wordsPerMinute: 300,
 }

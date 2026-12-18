@@ -60,6 +60,7 @@
 
 .penx-site-footer__runtime {
   font-variant-numeric: tabular-nums;
+  min-height: 1.7em;
 }
 
 @media (min-width: 768px) {

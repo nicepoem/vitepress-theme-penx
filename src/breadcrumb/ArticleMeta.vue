@@ -1,18 +1,19 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
-import { useArticleMeta } from './useArticleMeta'
+import { VPLink } from 'vitepress/theme'
+import type { ArticleMetaItem } from './useArticleMeta'
 import PenxIcon from './PenxIcon.vue'
-import type { PenxThemeConfig } from './types'
 
-const { page, frontmatter, theme } = useData<PenxThemeConfig>()
-const { options, items } = useArticleMeta(page, frontmatter, theme)
+defineProps<{
+  items: ArticleMetaItem[]
+  showIcon: boolean
+}>()
 </script>
 
 <template>
   <ul
-    v-if="options.enabled && items.length"
+    v-if="items.length"
     class="penx-article-meta"
-    :class="{ 'penx-article-meta--icon': options.showIcon }"
+    :class="{ 'penx-article-meta--icon': showIcon }"
   >
     <li
       v-for="item in items"
@@ -20,19 +21,20 @@ const { options, items } = useArticleMeta(page, frontmatter, theme)
       class="penx-article-meta__item"
     >
       <PenxIcon
-        v-if="options.showIcon"
+        v-if="showIcon"
         class="penx-article-meta__icon"
         :name="item.icon"
         :size="14"
       />
 
-      <a
+      <VPLink
         v-if="item.href"
         class="penx-article-meta__link"
         :href="item.href"
         target="_blank"
         rel="noreferrer"
-      >{{ item.label }}</a>
+        no-icon
+      >{{ item.label }}</VPLink>
       <span v-else>{{ item.label }}</span>
     </li>
   </ul>

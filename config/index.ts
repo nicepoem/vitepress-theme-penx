@@ -1,13 +1,17 @@
+import { articleData } from './articles.ts'
 import type { UserConfig } from 'vitepress'
 import type { SidebarOption } from 'vitepress-plugin-sidebar-resolve'
-import { markdown as defaultMarkdown } from './markdown.ts'
+import type { PenxThemeConfig } from '../src/breadcrumb/types.ts'
+import { createMarkdownOptions } from './markdown.ts'
 import { search as defaultSearch } from './search.ts'
 import { createViteConfig } from './vite.ts'
-import { sidebarOption as defaultSidebarOption } from './sidebar.ts'
 
-export type PenxConfig = UserConfig & {
-  /** 覆盖自动侧栏策略（传入 vitepress-plugin-sidebar-resolve） */
-  penxSidebar?: SidebarOption
+type SiteConfig = UserConfig<PenxThemeConfig & Record<string, unknown>>
+
+export type PenxConfig = SiteConfig & {
+  /** 覆盖自动侧栏默认选项。设为 false 或手写 themeConfig.sidebar 时停用自动生成。 */
+  penxHostname?: string
+  penxSidebar?: SidebarOption | false
 }
 
 /**
@@ -16,15 +20,22 @@ export type PenxConfig = UserConfig & {
  * - 默认启用 VitePress 本地搜索（中文文案）；可用 themeConfig.search 覆盖
  * - 站点可覆盖任意 UserConfig 字段
  */
-export function definePenxConfig(config: PenxConfig = {}): UserConfig {
-  const { penxSidebar, markdown, vite, themeConfig, ...rest } = config
-  const sidebarOption = penxSidebar ?? defaultSidebarOption
-  const baseVite = createViteConfig(sidebarOption)
+export function definePenxConfig(config: PenxConfig = {}): SiteConfig {
+  const { penxHostname, transformPageData, penxSidebar, markdown, vite, themeConfig, ...rest } = config
+  const articles = articleData(penxHostname ?? config.sitemap?.hostname)
+  const manualSidebar = themeConfig?.sidebar !== undefined
+    || Object.values(config.locales ?? {}).some(locale => locale.themeConfig?.sidebar !== undefined)
+  const baseVite = createViteConfig(manualSidebar ? false : penxSidebar)
 
-  // rest 放前面，避免站点字段覆盖内置 markdown / vite / search
   return {
     ...rest,
-    markdown: markdown ?? defaultMarkdown,
+    sitemap: config.sitemap ?? (penxHostname ? { hostname: penxHostname } : undefined),
+    async transformPageData(page, ctx) {
+      const extra = await transformPageData?.(page, ctx)
+      if (extra) Object.assign(page, extra)
+      await articles.apply(page, ctx.siteConfig)
+    },
+    markdown: createMarkdownOptions(markdown),
     themeConfig: {
       search: defaultSearch,
       ...themeConfig,
@@ -32,23 +43,8 @@ export function definePenxConfig(config: PenxConfig = {}): UserConfig {
     vite: {
       ...baseVite,
       ...vite,
-      resolve: {
-        ...baseVite.resolve,
-        ...vite?.resolve,
-        alias: {
-          ...(baseVite.resolve?.alias as Record<string, string> | undefined),
-          ...(vite?.resolve?.alias as Record<string, string> | undefined),
-        },
-      },
-      optimizeDeps: {
-        ...baseVite.optimizeDeps,
-        ...vite?.optimizeDeps,
-        include: [
-          ...(baseVite.optimizeDeps?.include ?? []),
-          ...(vite?.optimizeDeps?.include ?? []),
-        ],
-      },
       plugins: [
+        { name: 'penx:articles', watchChange(id) { if (id.endsWith('.md')) articles.invalidate() } },
         ...(baseVite.plugins ?? []),
         ...(vite?.plugins ?? []),
       ],
@@ -56,6 +52,7 @@ export function definePenxConfig(config: PenxConfig = {}): UserConfig {
   }
 }
 
+export type { PenxFeatures, PenxThemeConfig } from '../src/breadcrumb/types.ts'
 export { markdown } from './markdown.ts'
 export { search } from './search.ts'
 export { sidebarOption } from './sidebar.ts'

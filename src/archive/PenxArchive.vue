@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import PenxPostCard from './PenxPostCard.vue'
+import { computed } from 'vue'
+import PenxPostList from './PenxPostList.vue'
 import type { PenxArchiveItem } from './types'
+import { useArchiveFilter } from './useArchiveFilter'
 
 const props = withDefaults(
   defineProps<{
@@ -16,42 +17,29 @@ const props = withDefaults(
   },
 )
 
-const activeYear = ref<'all' | string>('all')
-
-const yearGroups = computed(() => {
-  const map = new Map<string, number>()
+// 直接使用归档数据的展示日期，避免浏览器时区改变文章所属年份。
+const byYear = computed(() => {
+  const map = new Map<string, PenxArchiveItem[]>()
   for (const item of props.items) {
-    if (item.dateTime <= 0)
-      continue
-    const year = String(new Date(item.dateTime).getFullYear())
-    map.set(year, (map.get(year) ?? 0) + 1)
+    const year = item.dateTime > 0
+      ? item.date.slice(0, 4) || String(new Date(item.dateTime).getUTCFullYear())
+      : 'other'
+    const group = map.get(year)
+    if (group)
+      group.push(item)
+    else
+      map.set(year, [item])
   }
-  return [...map.entries()]
-    .sort((a, b) => Number(b[0]) - Number(a[0]))
-    .map(([year, count]) => ({ year, count }))
+  return map
 })
 
-const undatedCount = computed(() => props.items.filter(item => item.dateTime <= 0).length)
+const years = computed(() => [...byYear.value.keys()]
+  .filter(year => year !== 'other')
+  .sort((a, b) => Number(b) - Number(a)))
 
-const filtered = computed(() => {
-  const list = props.items.slice()
-  if (activeYear.value === 'all')
-    return list
-  if (activeYear.value === 'other')
-    return list.filter(item => item.dateTime <= 0)
-  return list.filter((item) => {
-    if (item.dateTime <= 0)
-      return false
-    return String(new Date(item.dateTime).getFullYear()) === activeYear.value
-  })
-})
-
+const { active, select } = useArchiveFilter(() => 'year', value => byYear.value.has(value))
+const filtered = computed(() => byYear.value.get(active.value) ?? props.items)
 const total = computed(() => props.items.length)
-const visibleCount = computed(() => filtered.value.length)
-
-function selectYear(year: 'all' | string) {
-  activeYear.value = year
-}
 </script>
 
 <template>
@@ -71,49 +59,35 @@ function selectYear(year: 'all' | string) {
       <button
         type="button"
         class="penx-archive__tab"
-        :class="{ 'is-active': activeYear === 'all' }"
-        @click="selectYear('all')"
+        :class="{ 'is-active': !active }"
+        :aria-pressed="!active"
+        @click="select()"
       >
         全部
       </button>
       <button
-        v-for="group in yearGroups"
-        :key="group.year"
+        v-for="year in years"
+        :key="year"
         type="button"
         class="penx-archive__tab"
-        :class="{ 'is-active': activeYear === group.year }"
-        @click="selectYear(group.year)"
+        :class="{ 'is-active': active === year }"
+        :aria-pressed="active === year"
+        @click="select(year)"
       >
-        {{ group.year }}
+        {{ year }}
       </button>
       <button
-        v-if="undatedCount"
+        v-if="byYear.has('other')"
         type="button"
         class="penx-archive__tab"
-        :class="{ 'is-active': activeYear === 'other' }"
-        @click="selectYear('other')"
+        :class="{ 'is-active': active === 'other' }"
+        :aria-pressed="active === 'other'"
+        @click="select('other')"
       >
         其他
       </button>
     </nav>
 
-    <p
-      v-if="!visibleCount"
-      class="penx-archive__empty"
-    >
-      {{ emptyText }}
-    </p>
-
-    <ul
-      v-else
-      class="penx-archive__grid"
-    >
-      <li
-        v-for="item in filtered"
-        :key="item.url"
-      >
-        <PenxPostCard :item="item" />
-      </li>
-    </ul>
+    <PenxPostList :items="filtered" :empty-text="emptyText" />
   </div>
 </template>

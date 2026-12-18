@@ -1,16 +1,22 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { useData } from 'vitepress'
+import { watch, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { createThemeEnhanceStore } from './useThemeEnhance'
 import { LAYOUT_MODES, THEME_COLOR_OPTIONS } from './types'
 
+const { page } = useData()
 const store = createThemeEnhanceStore()
 const { state } = store
 
 const open = ref(false)
+watch(page, () => { open.value = false })
 const rootEl = ref<HTMLElement | null>(null)
+const trigger = ref<HTMLButtonElement>()
 
 function togglePanel() {
   open.value = !open.value
+  if (open.value)
+    nextTick(() => rootEl.value?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus())
 }
 
 function onDocClick(event: MouseEvent) {
@@ -21,8 +27,20 @@ function onDocClick(event: MouseEvent) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape')
+  if (open.value && event.key === 'Escape') {
     open.value = false
+    trigger.value?.focus()
+  }
+}
+
+function moveLayout(event: KeyboardEvent) {
+  if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(event.key))
+    return
+  event.preventDefault()
+  const offset = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1
+  const current = LAYOUT_MODES.findIndex(mode => mode.id === state.layoutMode)
+  store.setLayoutMode(LAYOUT_MODES[(current + offset + LAYOUT_MODES.length) % LAYOUT_MODES.length].id)
+  nextTick(() => rootEl.value?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus())
 }
 
 onMounted(() => {
@@ -39,10 +57,12 @@ onUnmounted(() => {
 <template>
   <div ref="rootEl" class="vp-theme-enhance">
     <button
+      ref="trigger"
       type="button"
       class="vp-theme-enhance__fab"
       :class="{ 'is-open': open }"
       :aria-expanded="open"
+      aria-haspopup="dialog"
       aria-label="主题增强"
       @click.stop="togglePanel"
     >
@@ -66,7 +86,7 @@ onUnmounted(() => {
       </svg>
     </button>
 
-    <div v-show="open" class="vp-theme-enhance__panel" role="dialog" aria-label="主题增强设置">
+    <div v-if="open" class="vp-theme-enhance__panel" role="dialog" aria-label="主题增强设置">
       <!-- 布局切换 -->
       <section class="vp-theme-enhance__section">
         <div class="vp-theme-enhance__header">
@@ -79,10 +99,9 @@ onUnmounted(() => {
             </svg>
             布局切换
           </span>
-          <span class="vp-theme-enhance__help" aria-hidden="true">?</span>
         </div>
 
-        <div class="vp-theme-enhance__segmented" role="radiogroup" aria-label="布局模式">
+        <div class="vp-theme-enhance__segmented" role="radiogroup" aria-label="布局模式" @keydown="moveLayout">
           <button
             v-for="mode in LAYOUT_MODES"
             :key="mode.id"
@@ -90,6 +109,8 @@ onUnmounted(() => {
             class="vp-theme-enhance__seg-item"
             :class="{ 'is-active': state.layoutMode === mode.id }"
             role="radio"
+            :tabindex="state.layoutMode === mode.id ? 0 : -1"
+            :title="mode.tip"
             :aria-checked="state.layoutMode === mode.id"
             :aria-label="mode.title"
             @click="store.setLayoutMode(mode.id)"
@@ -153,6 +174,7 @@ onUnmounted(() => {
               class="vp-theme-enhance__switch"
               :class="{ 'is-checked': state.themeSpread }"
               role="switch"
+              aria-label="主题色扩散"
               :aria-checked="state.themeSpread"
               @click="store.setThemeSpread(!state.themeSpread)"
             >
@@ -169,6 +191,7 @@ onUnmounted(() => {
             class="vp-theme-enhance__color"
             :class="{ 'is-active': state.themeColor === opt.id }"
             :aria-label="opt.label"
+            :aria-pressed="state.themeColor === opt.id"
             @click="store.setThemeColor(opt.id)"
           >
             <span class="swatch" :style="{ backgroundColor: opt.color }" />

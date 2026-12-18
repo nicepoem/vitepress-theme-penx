@@ -29,60 +29,66 @@ html[theme-color='vp-red'] {
   --vp-c-brand-soft: var(--vp-c-red-soft);
 }
 
-/* ElementPlus 明亮色 */
+/* 色板使用原色，正文与白字按钮单独选择高对比度的同色系色阶。 */
 html[theme-color='ep-blue'] {
-  --vp-c-brand-1: #409eff;
-  --vp-c-brand-2: #66b1ff;
-  --vp-c-brand-3: #79bbff;
+  --vp-c-brand-1: #075ea8;
+  --vp-c-brand-2: #085b9f;
+  --vp-c-brand-3: #106cc1;
   --vp-c-brand-soft: rgb(64 158 255 / 14%);
 }
 
 html[theme-color='ep-green'] {
-  --vp-c-brand-1: #67c23a;
-  --vp-c-brand-2: #85ce61;
-  --vp-c-brand-3: #95d475;
+  --vp-c-brand-1: #32701e;
+  --vp-c-brand-2: #285e17;
+  --vp-c-brand-3: #397721;
   --vp-c-brand-soft: rgb(103 194 58 / 14%);
 }
 
 html[theme-color='ep-yellow'] {
-  --vp-c-brand-1: #e6a23c;
-  --vp-c-brand-2: #ebb563;
-  --vp-c-brand-3: #eebe77;
+  --vp-c-brand-1: #8c5509;
+  --vp-c-brand-2: #794600;
+  --vp-c-brand-3: #965b07;
   --vp-c-brand-soft: rgb(230 162 60 / 14%);
 }
 
 html[theme-color='ep-red'] {
-  --vp-c-brand-1: #f56c6c;
-  --vp-c-brand-2: #f78989;
-  --vp-c-brand-3: #f89898;
+  --vp-c-brand-1: #ac3039;
+  --vp-c-brand-2: #a12b32;
+  --vp-c-brand-3: #c13640;
   --vp-c-brand-soft: rgb(245 108 108 / 14%);
+}
+
+html.dark[theme-color^='ep-'] {
+  --vp-button-brand-text: #15171b;
+  --vp-button-brand-hover-text: #15171b;
+  --vp-button-brand-active-text: #15171b;
 }
 
 html.dark[theme-color='ep-blue'] {
   --vp-c-brand-1: #79bbff;
   --vp-c-brand-2: #409eff;
-  --vp-c-brand-3: #337ecc;
+  --vp-c-brand-3: #55a8ff;
   --vp-c-brand-soft: rgb(64 158 255 / 16%);
 }
 
 html.dark[theme-color='ep-green'] {
   --vp-c-brand-1: #95d475;
   --vp-c-brand-2: #67c23a;
-  --vp-c-brand-3: #529b2e;
+  --vp-c-brand-3: #7acb53;
   --vp-c-brand-soft: rgb(103 194 58 / 16%);
 }
 
 html.dark[theme-color='ep-yellow'] {
   --vp-c-brand-1: #eebe77;
   --vp-c-brand-2: #e6a23c;
-  --vp-c-brand-3: #b88230;
+  --vp-c-brand-3: #ecad51;
   --vp-c-brand-soft: rgb(230 162 60 / 16%);
 }
 
 html.dark[theme-color='ep-red'] {
   --vp-c-brand-1: #f89898;
   --vp-c-brand-2: #f56c6c;
-  --vp-c-brand-3: #c45656;
+  --vp-c-brand-3: #f78282;
   --vp-c-brand-soft: rgb(245 108 108 / 16%);
 }
 

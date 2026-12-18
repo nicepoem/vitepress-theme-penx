@@ -1,7 +1,9 @@
 import { reactive, watch } from 'vue'
 import {
   DEFAULT_STATE,
+  LAYOUT_MODES,
   STORAGE_KEY,
+  THEME_COLOR_OPTIONS,
   type LayoutMode,
   type ThemeColorId,
   type ThemeEnhanceState,
@@ -18,9 +20,9 @@ function readStorage(): ThemeEnhanceState {
     const parsed = JSON.parse(raw) as Partial<ThemeEnhanceState>
     return {
       ...DEFAULT_STATE,
-      layoutMode: parsed.layoutMode ?? DEFAULT_STATE.layoutMode,
-      themeColor: parsed.themeColor ?? DEFAULT_STATE.themeColor,
-      themeSpread: parsed.themeSpread ?? DEFAULT_STATE.themeSpread,
+      layoutMode: LAYOUT_MODES.find(item => item.id === parsed.layoutMode)?.id ?? DEFAULT_STATE.layoutMode,
+      themeColor: THEME_COLOR_OPTIONS.find(item => item.id === parsed.themeColor)?.id ?? DEFAULT_STATE.themeColor,
+      themeSpread: typeof parsed.themeSpread === 'boolean' ? parsed.themeSpread : DEFAULT_STATE.themeSpread,
     }
   }
   catch {

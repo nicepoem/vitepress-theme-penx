@@ -2,7 +2,6 @@
 @import './copy-tip.css';
 @import './code-mac.css';
 @import './scrollbar.css';
-@import './infographic.css';
 @import './table.css';
 @import './blockquote.css';
 @import './text-decorations.css';
@@ -19,3 +18,4 @@
 @import './timeline.css';
 @import './archive.css';
 @import './friends.css';
+@import './reading.css';

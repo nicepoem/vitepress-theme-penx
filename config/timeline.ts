@@ -6,7 +6,8 @@ import container from 'markdown-it-container'
  * 不依赖第三方 timeline 包，避免 ESM/CJS 互操作导致插件未注册
  */
 export function penxTimelinePlugin(md: MarkdownIt) {
-  md.use(container, 'timeline', {
+  // container 的声明使用 markdown-it 的 CJS 类型，VitePress 使用其 ESM 类型。
+  container(md as unknown as Parameters<typeof container>[0], 'timeline', {
     render(tokens, idx) {
       const token = tokens[idx]
       if (token.nesting === 1) {

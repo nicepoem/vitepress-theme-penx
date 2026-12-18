@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import PenxPostCard from '../archive/PenxPostCard.vue'
+import { computed } from 'vue'
+import PenxPostList from '../archive/PenxPostList.vue'
 import type { PenxArchiveItem } from '../archive/types'
+import { useArchiveFilter } from '../archive/useArchiveFilter'
 import type { PenxTaxonomyMode } from './types'
 
 const props = withDefaults(
@@ -19,8 +20,6 @@ const props = withDefaults(
   },
 )
 
-const active = ref<'all' | string>('all')
-
 const field = computed(() => (props.mode === 'categories' ? 'categories' : 'tags'))
 
 const resolvedTitle = computed(() => {
@@ -29,35 +28,31 @@ const resolvedTitle = computed(() => {
   return props.mode === 'categories' ? '分类' : '标签'
 })
 
-const groups = computed(() => {
-  const map = new Map<string, number>()
+const byTerm = computed(() => {
+  const map = new Map<string, PenxArchiveItem[]>()
   for (const item of props.items) {
-    const list = item[field.value] ?? []
-    for (const name of list) {
+    for (const name of new Set(item[field.value])) {
       if (!name)
         continue
-      map.set(name, (map.get(name) ?? 0) + 1)
+      const group = map.get(name)
+      if (group)
+        group.push(item)
+      else
+        map.set(name, [item])
     }
   }
-  return [...map.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
-    .map(([name, count]) => ({ name, count }))
+  return map
 })
 
+const groups = computed(() => [...byTerm.value]
+  .map(([name, items]) => ({ name, count: items.length }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN')))
 const termCount = computed(() => groups.value.length)
-
-const filtered = computed(() => {
-  // 「全部」与归档一致：展示全部条目（含无标签 / 无分类）
-  if (active.value === 'all')
-    return props.items.slice()
-  return props.items.filter(item => (item[field.value] ?? []).includes(active.value))
-})
-
-const visibleCount = computed(() => filtered.value.length)
-
-function select(name: 'all' | string) {
-  active.value = name
-}
+const { active, select } = useArchiveFilter(
+  () => props.mode === 'categories' ? 'category' : 'tag',
+  value => byTerm.value.has(value),
+)
+const filtered = computed(() => byTerm.value.get(active.value) ?? props.items)
 </script>
 
 <template>
@@ -77,8 +72,9 @@ function select(name: 'all' | string) {
       <button
         type="button"
         class="penx-archive__tab"
-        :class="{ 'is-active': active === 'all' }"
-        @click="select('all')"
+        :class="{ 'is-active': !active }"
+        :aria-pressed="!active"
+        @click="select()"
       >
         全部
       </button>
@@ -88,6 +84,7 @@ function select(name: 'all' | string) {
         type="button"
         class="penx-archive__tab"
         :class="{ 'is-active': active === group.name }"
+        :aria-pressed="active === group.name"
         @click="select(group.name)"
       >
         {{ group.name }}
@@ -95,23 +92,6 @@ function select(name: 'all' | string) {
       </button>
     </nav>
 
-    <p
-      v-if="!visibleCount"
-      class="penx-archive__empty"
-    >
-      {{ emptyText }}
-    </p>
-
-    <ul
-      v-else
-      class="penx-archive__grid"
-    >
-      <li
-        v-for="item in filtered"
-        :key="item.url"
-      >
-        <PenxPostCard :item="item" />
-      </li>
-    </ul>
+    <PenxPostList :items="filtered" :empty-text="emptyText" />
   </div>
 </template>

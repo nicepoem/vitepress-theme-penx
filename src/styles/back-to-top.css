@@ -45,8 +45,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  color: #fff;
-  background-color: var(--vp-c-brand-1);
+  color: var(--vp-button-brand-text);
+  background-color: var(--vp-button-brand-bg);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
   cursor: pointer;
   transform: translate(-50%, -50%);

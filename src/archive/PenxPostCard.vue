@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { withBase } from 'vitepress'
 import { Icon } from '@iconify/vue'
 import type { PenxArchiveItem } from './types'
 
@@ -57,7 +58,7 @@ const iconName = computed(() => {
 <template>
   <a
     class="penx-archive__card"
-    :href="item.url"
+    :href="withBase(item.url)"
   >
     <div class="penx-archive__card-top">
       <div class="penx-archive__meta">

@@ -101,8 +101,58 @@
   font-size: 0.875rem;
 }
 
+.penx-archive__search,
+.penx-archive__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.penx-archive__search {
+  margin-bottom: 1.25rem;
+}
+
+.penx-archive__search input {
+  width: min(100%, 24rem);
+  padding: 0 0.875rem;
+  height: 42px;
+  color: var(--vp-c-text-1);
+  background: var(--penx-archive-card-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.penx-archive__pager {
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.penx-archive__search button,
+.penx-archive__pager button {
+  min-height: 40px;
+  padding: 0 0.875rem;
+  border-radius: 8px;
+  background: var(--penx-archive-card-bg);
+  color: var(--vp-c-brand-1);
+}
+
+.penx-archive__pager button:disabled {
+  color: var(--vp-c-text-3);
+  cursor: default;
+}
+
+.penx-archive :is(input, button):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
 .penx-archive__grid {
   display: grid;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 1rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
@@ -231,6 +281,23 @@
 .dark .Layout.penx-archive-page {
   --penx-archive-page-bg: var(--vp-c-bg);
   --penx-archive-card-bg: var(--vp-c-bg-alt);
+}
+
+@media (max-width: 520px) {
+  .penx-archive__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .penx-archive__card {
+    min-height: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .penx-archive__card-top { margin-bottom: 6px; }
+  .penx-archive__card-foot { padding-top: 10px; }
+  .penx-archive__tab { min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

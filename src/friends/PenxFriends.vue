@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 import type { PenxThemeConfig } from '../breadcrumb/types'
 import type { PenxFriendLink } from './types'
 
@@ -53,16 +54,17 @@ function initial(name: string) {
         v-for="item in list"
         :key="item.link"
       >
-        <a
+        <VPLink
           class="penx-friends__card"
           :href="item.link"
           target="_blank"
           rel="noopener noreferrer"
+          no-icon
         >
           <span class="penx-friends__avatar">
             <img
               v-if="item.avatar"
-              :src="item.avatar"
+              :src="withBase(item.avatar)"
               :alt="item.name"
               loading="lazy"
             >
@@ -79,7 +81,7 @@ function initial(name: string) {
               class="penx-friends__desc"
             >{{ item.desc }}</span>
           </span>
-        </a>
+        </VPLink>
       </li>
     </ul>
   </div>

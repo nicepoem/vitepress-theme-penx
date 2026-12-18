@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useData, withBase } from 'vitepress'
+import { VPLink } from 'vitepress/theme'
 import type { PenxThemeConfig } from '../breadcrumb/types'
 import type { PenxFooterOptions } from './types'
 
@@ -14,7 +15,7 @@ const options = computed((): PenxFooterOptions | null => {
   if (frontmatter.value.footer === false)
     return null
   const raw = theme.value.penxFooter
-  if (!raw || raw === false || raw.enabled === false)
+  if (!raw || raw.enabled === false)
     return null
   // 默认仅首页显示；设 homeOnly: false 可全站显示
   if (raw.homeOnly !== false && !isHome.value)
@@ -23,7 +24,13 @@ const options = computed((): PenxFooterOptions | null => {
 })
 
 const runtimeText = ref('')
-let timer: ReturnType<typeof setInterval> | undefined
+const runtimeStart = computed(() => {
+  const o = options.value
+  if (!o?.startDate || o.showRuntime === false)
+    return null
+  const date = new Date(o.startDate)
+  return Number.isNaN(date.getTime()) ? null : date
+})
 
 function pad(n: number) {
   return n < 10 ? `0${n}` : String(n)
@@ -41,41 +48,19 @@ function formatRuntime(start: Date, now: Date): string {
   return `本站已运行 ${days} 天 ${pad(hours)} 时 ${pad(minutes)} 分 ${pad(seconds)} 秒`
 }
 
-function stopRuntime() {
-  if (timer) {
-    clearInterval(timer)
-    timer = undefined
-  }
-  runtimeText.value = ''
-}
-
-function refreshRuntime() {
-  const startRaw = options.value?.startDate
-  if (!startRaw || options.value?.showRuntime === false) {
-    runtimeText.value = ''
-    return
-  }
-  const start = new Date(startRaw)
-  if (Number.isNaN(start.getTime())) {
-    runtimeText.value = ''
-    return
-  }
-  runtimeText.value = formatRuntime(start, new Date())
-}
-
-watch(
-  options,
-  (o) => {
-    stopRuntime()
-    if (!o?.startDate || o.showRuntime === false)
+// 只在浏览器计时，切页或组件卸载时由 watcher 统一清理。
+onMounted(() => {
+  watch(runtimeStart, (start, _, onCleanup) => {
+    if (!start)
       return
-    refreshRuntime()
-    timer = setInterval(refreshRuntime, 1000)
-  },
-  { immediate: true },
-)
-
-onUnmounted(stopRuntime)
+    const refresh = () => {
+      runtimeText.value = formatRuntime(start, new Date())
+    }
+    refresh()
+    const timer = setInterval(refresh, 1000)
+    onCleanup(() => clearInterval(timer))
+  }, { immediate: true })
+})
 
 const visible = computed(() => {
   const o = options.value
@@ -83,10 +68,11 @@ const visible = computed(() => {
     return false
   return !!(
     o.message
+    || o.links?.length
     || o.copyright
     || o.icp
     || o.police
-    || (o.startDate && o.showRuntime !== false)
+    || runtimeStart.value
     || (o.badges && o.badges.length)
   )
 })
@@ -99,10 +85,15 @@ const visible = computed(() => {
   >
     <div class="penx-site-footer__inner">
       <p
-        v-if="options.message"
+        v-if="options.message || options.links?.length"
         class="penx-site-footer__message"
-        v-html="options.message"
-      />
+      >
+        <span v-if="options.message" v-html="options.message" />
+        <template v-for="(item, i) in options.links" :key="item.link || item.text">
+          <span v-if="options.message || i" class="penx-site-footer__sep" aria-hidden="true">·</span>
+          <VPLink :href="item.link" no-icon>{{ item.text }}</VPLink>
+        </template>
+      </p>
 
       <p
         v-if="options.badges?.length"
@@ -111,12 +102,12 @@ const visible = computed(() => {
         <a
           v-for="(badge, i) in options.badges"
           :key="i"
-          :href="badge.href || undefined"
+          :href="badge.href ? withBase(badge.href) : undefined"
           :target="badge.href ? '_blank' : undefined"
           :rel="badge.href ? 'noreferrer' : undefined"
         >
           <img
-            :src="badge.src"
+            :src="withBase(badge.src)"
             :alt="badge.alt"
           >
         </a>
@@ -148,7 +139,7 @@ const visible = computed(() => {
       </p>
 
       <p
-        v-if="runtimeText"
+        v-if="runtimeStart"
         class="penx-site-footer__runtime"
       >
         {{ runtimeText }}

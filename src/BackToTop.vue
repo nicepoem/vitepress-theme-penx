@@ -19,7 +19,8 @@ const ringStyle = computed(() => ({
 let rafId = 0
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })
 }
 
 function updateScrollProgress() {
@@ -41,11 +42,13 @@ function handleScroll() {
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', handleScroll)
   updateScrollProgress()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', handleScroll)
   if (rafId) {
     window.cancelAnimationFrame(rafId)
     rafId = 0
@@ -54,9 +57,7 @@ onBeforeUnmount(() => {
 
 watch(
   () => route.path,
-  () => {
-    requestAnimationFrame(updateScrollProgress)
-  },
+  handleScroll,
 )
 </script>
 

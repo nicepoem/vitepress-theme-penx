@@ -1,8 +1,8 @@
-/** 页脚备案 / 外链项 */
+/** 页脚导航或备案链接 */
 export interface PenxFooterLink {
   /** 展示文案，如「粤ICP备xxxxxxxx号」 */
   text: string
-  /** 跳转链接（工信部 / 公安备案查询页） */
+  /** 跳转链接，站内页面支持以 / 开头的路径 */
   link?: string
 }
 
@@ -24,6 +24,8 @@ export interface PenxFooterOptions {
   homeOnly?: boolean
   /** 说明文案，支持简易 HTML 字符串 */
   message?: string
+  /** 说明文案后的链接，站内路径无需添加 base */
+  links?: PenxFooterLink[]
   /** 版权文案 */
   copyright?: string
   /** ICP 备案 */
