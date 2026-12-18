@@ -1,6 +1,6 @@
 {
   "name": "vitepress-theme-penx",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Penx — VitePress 2 default-theme extension with layout modes, sidebar collapse, and article archives",
   "type": "module",
   "license": "MIT",
@@ -21,9 +21,9 @@
   ],
   "files": [
     "src",
-    "config",
-    "dist",
-    "README.md"
+    "dist/config",
+    "README.md",
+    "LICENSE"
   ],
   "exports": {
     ".": "./src/index.ts",
@@ -38,7 +38,7 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "vue-tsc --noEmit",
-    "prepublishOnly": "pnpm build"
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "vitepress": "2.0.0-alpha.21",
@@ -63,5 +63,9 @@
     "typescript": "5.9.3",
     "vite": "8.4.3",
     "vue-tsc": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
